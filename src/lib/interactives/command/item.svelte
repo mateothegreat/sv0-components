@@ -1,17 +1,21 @@
 <script lang="ts">
   import { cn } from "@sv0/components/utils/shadcn";
   import { Command as CommandPrimitive } from "bits-ui";
+  import type { CommandPalleteProps } from "./types";
 
   let {
     ref = $bindable(null),
     class: className,
+    selected: _selected,
+    onclick,
     ...restProps
-  }: CommandPrimitive.ItemProps = $props();
+  }: CommandPalleteProps<unknown> = $props();
 </script>
 
 <CommandPrimitive.Item
   bind:ref
   data-slot="command-item"
+  {onclick}
   class={cn(
     `
       aria-selected:bg-accent aria-selected:text-accent-foreground

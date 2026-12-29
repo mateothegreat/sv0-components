@@ -3,11 +3,17 @@
   import { getComponentContext } from "./context.svelte";
   import type { TabNavProps } from "./types";
 
-  let { selected = $bindable<T>(), class: className, ...rest }: TabNavProps<T> = $props();
+  let {
+    selected = $bindable<T>(),
+    class: className,
+    ...rest
+  }: TabNavProps<T> = $props();
 
-  const built = $derived(usePropsBuilder({ class: className, ...rest }).withClassMerge(
-    "flex w-full items-center text-sm bg-tab-nav-background rounded-lg overflow-hidden"
-  ));
+  const built = $derived(
+    usePropsBuilder({ class: className, ...rest }).withClassMerge(
+      "flex w-full items-center text-sm bg-tab-nav-background rounded-lg overflow-hidden"
+    )
+  );
 
   // Create context for child components
   const context = getComponentContext<T>(selected);

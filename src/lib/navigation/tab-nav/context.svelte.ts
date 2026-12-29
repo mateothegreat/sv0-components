@@ -1,4 +1,7 @@
-import { createManagedContext, type ManagedContext } from "@sv0/components/utils/contexts.svelte";
+import {
+  createManagedContext,
+  type ManagedContext
+} from "@sv0/components/utils/contexts.svelte";
 
 export const TAB_CONTEXT_KEY = Symbol("tab-nav");
 
@@ -7,7 +10,9 @@ export interface TabContext<T> {
   setSelected: (value: T) => void;
 }
 
-export const getComponentContext = <T>(value?: T): ManagedContext<TabContext<T>> => {
+export const getComponentContext = <T>(
+  value?: T
+): ManagedContext<TabContext<T>> => {
   const ctx = createManagedContext<TabContext<T>>({
     key: TAB_CONTEXT_KEY,
     value: {

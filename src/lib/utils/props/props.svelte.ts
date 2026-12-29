@@ -4,18 +4,18 @@ import type { Snippet } from "svelte";
 /**
  * Type utility that defines required children snippet props.
  *
- * Use this utility type to create components that require children snippets with specific
- * parameter types. The children prop becomes mandatory, ensuring that consuming
- * components always provide the required snippet content.
+ * Use this utility type to create components that require children snippets
+ * with specific parameter types. The children prop becomes mandatory, ensuring
+ * that consuming components always provide the required snippet content.
  *
- * @template TChildArgs An array of parameter types that the children snippet expects.
+ * @category Utilities
  *
  * @example
  *
  * ```ts
- * WithChildren<[SelectValue<T>]> // one arg
- * WithChildren<[SelectValue<T>, SelectInstance<T>, boolean]> // three args
- * WithChildren<[]> // no args
+ * WithChildren<[SelectValue<T>]>; // one arg
+ * WithChildren<[SelectValue<T>, SelectInstance<T>, boolean]>; // three args
+ * WithChildren<[]>; // no args
  * ```
  *
  * @example
@@ -26,7 +26,8 @@ import type { Snippet } from "svelte";
  * // children: Snippet<[string, number]>
  * ```
  *
- * @category Utilities
+ * @template TChildArgs An array of parameter types that the children snippet
+ *   expects.
  *
  * @subcategory Props
  *
@@ -39,18 +40,19 @@ export type WithChildren<TChildArgs extends unknown[] = []> = {
 /**
  * Type utility that defines optional children snippet props.
  *
- * Use this utility type to create components that accept optional children snippets with
- * specific parameter types. The children prop becomes optional, allowing components to
- * gracefully handle cases where no snippet content is provided.
+ * Use this utility type to create components that accept optional children
+ * snippets with specific parameter types. The children prop becomes optional,
+ * allowing components to gracefully handle cases where no snippet content is
+ * provided.
  *
- * @template TChildArgs An array of parameter types that the children snippet expects.
+ * @category Utilities
  *
  * @example
  *
  * ```ts
- * WithOptionalChildren<[string]> // one arg
- * WithOptionalChildren<[string, number]> // two args
- * WithOptionalChildren<[]> // no args
+ * WithOptionalChildren<[string]>; // one arg
+ * WithOptionalChildren<[string, number]>; // two args
+ * WithOptionalChildren<[]>; // no args
  * ```
  *
  * @example
@@ -61,7 +63,8 @@ export type WithChildren<TChildArgs extends unknown[] = []> = {
  * // children?: Snippet<[string]>
  * ```
  *
- * @category Utilities
+ * @template TChildArgs An array of parameter types that the children snippet
+ *   expects.
  *
  * @subcategory Props
  *
@@ -73,11 +76,11 @@ export type WithOptionalChildren<TChildArgs extends unknown[] = []> = {
 /**
  * Type utility that transforms class prop to required className prop.
  *
- * Use this utility type to convert components that use the standard `class` prop to use a
- * required `className` prop instead. This removes the original class property and
- * replaces it with a mandatory className property.
+ * Use this utility type to convert components that use the standard `class`
+ * prop to use a required `className` prop instead. This removes the original
+ * class property and replaces it with a mandatory className property.
  *
- * @template T The base type that may contain a class property.
+ * @category Utilities
  *
  * @example
  *
@@ -86,7 +89,7 @@ export type WithOptionalChildren<TChildArgs extends unknown[] = []> = {
  * // Result: { className: string; id: number }
  * ```
  *
- * @category Utilities
+ * @template T The base type that may contain a class property.
  *
  * @subcategory Props
  *
@@ -97,11 +100,11 @@ export type WithClass = { class: string };
 /**
  * Type utility that transforms class prop to optional className prop.
  *
- * Use this utility type to convert components that use the standard `class` prop to use
- * an optional `className` prop instead. This removes the original class property and
- * replaces it with an optional className property.
+ * Use this utility type to convert components that use the standard `class`
+ * prop to use an optional `className` prop instead. This removes the original
+ * class property and replaces it with an optional className property.
  *
- * @template T The base type that may contain a class property.
+ * @category Utilities
  *
  * @example
  *
@@ -110,7 +113,7 @@ export type WithClass = { class: string };
  * // Result: { className?: string; id: number }
  * ```
  *
- * @category Utilities
+ * @template T The base type that may contain a class property.
  *
  * @subcategory Props
  *
@@ -119,16 +122,15 @@ export type WithClass = { class: string };
 export type WithOptionalClass = { class?: string };
 
 /**
- * Creates a type that transforms an object type into data attributes with the `data-`
- * prefix.
+ * Creates a type that transforms an object type into data attributes with the
+ * `data-` prefix.
  *
- * This utility type takes an object type and generates corresponding data attributes,
- * preserving the required/optional nature of each property. Required properties in the
- * input type become required data attributes, while optional properties become optional
- * data attributes.
+ * This utility type takes an object type and generates corresponding data
+ * attributes, preserving the required/optional nature of each property.
+ * Required properties in the input type become required data attributes, while
+ * optional properties become optional data attributes.
  *
- * @template T A record type where keys represent the data attribute names (without the
- *   `data-` prefix) and values represent the expected types for those attributes.
+ * @category Utilities
  *
  * @example
  *
@@ -138,12 +140,15 @@ export type WithOptionalClass = { class?: string };
  *   bool: boolean;
  * }>;
  *
- * const { "data-author-id": authorId, "data-bool": bool }: Props = $props();
+ * const { "data-author-id": authorId, "data-bool": bool }: Props =
+ *   $props();
  * // authorId: string
  * // bool: boolean
  * ```
  *
- * @category Utilities
+ * @template T A record type where keys represent the data attribute names
+ *   (without the `data-` prefix) and values represent the expected types for
+ *   those attributes.
  *
  * @subcategory Props
  */
@@ -154,16 +159,19 @@ export type WithDataAttrs<T extends Record<string, unknown>> = {
 /**
  * Extracts the data attributes from the given type.
  *
- * @template T The type to extract the data attributes from.
+ * @category Utilities
  *
  * @example
  *
  * ```ts
- * type Props = ExtractDataAttrs<{ "data-author-id": string; "data-bool": boolean }>;
+ * type Props = ExtractDataAttrs<{
+ *   "data-author-id": string;
+ *   "data-bool": boolean;
+ * }>;
  * // Result: { authorId: string; bool: boolean }
  * ```
  *
- * @category Utilities
+ * @template T The type to extract the data attributes from.
  *
  * @subcategory Props
  *
@@ -172,28 +180,29 @@ export type WithDataAttrs<T extends Record<string, unknown>> = {
 export type ExtractDataAttrs<T> = T extends WithDataAttrs<infer U> ? U : never;
 
 /**
- * Creates a type that adds optional ARIA attributes based on the provided attribute
- * names.
+ * Creates a type that adds optional ARIA attributes based on the provided
+ * attribute names.
  *
- * This utility type transforms a union of string literals into optional ARIA attributes
- * with the `aria-` prefix. All generated attributes are optional and accept string
- * values, following the standard ARIA specification where most attributes are
- * string-based.
+ * This utility type transforms a union of string literals into optional ARIA
+ * attributes with the `aria-` prefix. All generated attributes are optional and
+ * accept string values, following the standard ARIA specification where most
+ * attributes are string-based.
  *
- * @template T A union of string literals representing the ARIA attribute names (without
- *   the `aria-` prefix).
+ * @category Utilities
  *
  * @example
  *
  * ```ts
  * type Props = WithAriaAttrs<"label" | "describedby">;
  *
- * const { "aria-label": label, "aria-describedby": describedBy }: Props = $props();
+ * const { "aria-label": label, "aria-describedby": describedBy }: Props =
+ *   $props();
  * // label: string | undefined
  * // describedBy: string | undefined
  * ```
  *
- * @category Utilities
+ * @template T A union of string literals representing the ARIA attribute names
+ *   (without the `aria-` prefix).
  *
  * @subcategory Props
  *
@@ -206,18 +215,23 @@ export type WithAriaAttrs<T extends string> = {
 /**
  * Merges the given classes into a single class name.
  *
- * @param classes - The classes to merge.
- *
- * @returns The merged class names as a string.
+ * @category Utilities
  *
  * @example
  *
  * ```ts
- * const merged = mergeClassNames("flex", "items-center", "gap-2", "text-sm");
+ * const merged = mergeClassNames(
+ *   "flex",
+ *   "items-center",
+ *   "gap-2",
+ *   "text-sm"
+ * );
  * // Result: "flex items-center gap-2 text-sm"
  * ```
  *
- * @category Utilities
+ * @param classes - The classes to merge.
+ *
+ * @returns The merged class names as a string.
  *
  * @subcategory Props
  */
@@ -229,16 +243,20 @@ export const mergeClassNames = (...classes: (string | undefined)[]) => {
 /**
  * Builder for managing props objects with fluent API.
  *
- * @template TProps - The original props object shape.
- * @template TUsed - Keys that have been consumed (tracked in types). We allow any
- *
  * @category Utilities
+ *
+ * @template TProps - The original props object shape.
+ * @template TUsed - Keys that have been consumed (tracked in types). We allow
+ *   any
  *
  * @subcategory Props
  *
  * @see {@link usePropsBuilder} for building props objects with transformations using fluent API.
  */
-class PropsBuilder<TProps extends Record<string, any>, TUsed extends PropertyKey = never> {
+class PropsBuilder<
+  TProps extends Record<string, any>,
+  TUsed extends PropertyKey = never
+> {
   /**
    * Runtime tracker to avoid duplicates when building "rest()".
    */
@@ -265,21 +283,24 @@ class PropsBuilder<TProps extends Record<string, any>, TUsed extends PropertyKey
   /**
    * Merge classes and mark "class" as used.
    *
-   * @param classNames - The classes to merge.
-   *
-   * @returns A new PropsBuilder with the merged classes.
-   *
    * @example
    *
    * ```ts
-   * const builder = new PropsBuilder({ class: "flex items-center gap-2 text-sm" });
+   * const builder = new PropsBuilder({
+   *   class: "flex items-center gap-2 text-sm"
+   * });
    * const merged = builder.withClassMerge("text-sm");
    * // Result: { class: "flex items-center gap-2 text-sm" }
    * ```
+   *
+   * @param classNames - The classes to merge.
+   *
+   * @returns A new PropsBuilder with the merged classes.
    */
   withClassMerge(
     ...classNames: (string | string[] | null | undefined)[]
-  ): PropsBuilder<TProps & { class: string }, TUsed | "class"> & (TProps & { class: string }) {
+  ): PropsBuilder<TProps & { class: string }, TUsed | "class"> &
+    (TProps & { class: string }) {
     // runtime: mark "class" as used
     this.#markUsedRuntime("class");
 
@@ -298,11 +319,6 @@ class PropsBuilder<TProps extends Record<string, any>, TUsed extends PropertyKey
   /**
    * Instantiate a prop value and mark the key as used.
    *
-   * @param key - The key to instantiate.
-   * @param factory - The factory function to instantiate the prop value.
-   *
-   * @returns A new PropsBuilder with the instantiated prop value.
-   *
    * @example
    *
    * ```ts
@@ -310,6 +326,11 @@ class PropsBuilder<TProps extends Record<string, any>, TUsed extends PropertyKey
    * const instantiated = builder.withInstantiate("foo", (v) => v + "baz");
    * // Result: { foo: "barbaz" }
    * ```
+   *
+   * @param key - The key to instantiate.
+   * @param factory - The factory function to instantiate the prop value.
+   *
+   * @returns A new PropsBuilder with the instantiated prop value.
    */
   withInstantiate<K extends keyof TProps, R>(
     key: K,
@@ -320,30 +341,34 @@ class PropsBuilder<TProps extends Record<string, any>, TUsed extends PropertyKey
     this.#markUsedRuntime(key);
 
     const value = factory(this.props[key]);
-    const nextProps = { ...this.props, [key]: value } as Omit<TProps, K> & { [P in K]: R };
+    const nextProps = { ...this.props, [key]: value } as Omit<TProps, K> & {
+      [P in K]: R;
+    };
 
     return Object.assign(new PropsBuilder(nextProps), nextProps) as any;
   }
 
   /**
-   * Instantiate multiple named builders from a factory map. Runtime marks any keys found
-   * in produced `.props` so rest() won't duplicate them.
-   *
-   * @param methods - The methods to instantiate.
-   *
-   * @returns A new PropsBuilder with the instantiated methods.
+   * Instantiate multiple named builders from a factory map. Runtime marks any
+   * keys found in produced `.props` so rest() won't duplicate them.
    *
    * @example
    *
    * ```ts
    * const builder = new PropsBuilder({ foo: "bar" });
-   * const instantiated = builder.withInstantiates({ foo: (props) => new PropsBuilder(props) });
+   * const instantiated = builder.withInstantiates({
+   *   foo: (props) => new PropsBuilder(props)
+   * });
    * // Result: { foo: { foo: "bar" } }
    * ```
+   *
+   * @param methods - The methods to instantiate.
+   *
+   * @returns A new PropsBuilder with the instantiated methods.
    */
-  withInstantiates<TMethods extends Record<string, (props: TProps) => PropsBuilder<any>>>(
-    methods: TMethods
-  ): PropsBuilder<TProps, TUsed> & TMethods {
+  withInstantiates<
+    TMethods extends Record<string, (props: TProps) => PropsBuilder<any>>
+  >(methods: TMethods): PropsBuilder<TProps, TUsed> & TMethods {
     // runtime: mark the keys as used
     for (const key in methods) {
       this.#markUsedRuntime(key);
@@ -367,15 +392,14 @@ class PropsBuilder<TProps extends Record<string, any>, TUsed extends PropertyKey
       newMethods[key] = built;
     }
 
-    return Object.assign(new PropsBuilder(builtProps as any), newMethods) as any;
+    return Object.assign(
+      new PropsBuilder(builtProps as any),
+      newMethods
+    ) as any;
   }
 
   /**
    * Apply defaults and mark the defaulted keys as used.
-   *
-   * @param defaults - The defaults to apply.
-   *
-   * @returns A new PropsBuilder with the applied defaults.
    *
    * @example
    *
@@ -384,6 +408,10 @@ class PropsBuilder<TProps extends Record<string, any>, TUsed extends PropertyKey
    * const defaults = builder.withDefaults({ foo: "baz" });
    * // Result: { foo: "baz" }
    * ```
+   *
+   * @param defaults - The defaults to apply.
+   *
+   * @returns A new PropsBuilder with the applied defaults.
    */
   withDefaults<K extends keyof TProps>(
     defaults: Pick<TProps, K>
@@ -394,17 +422,14 @@ class PropsBuilder<TProps extends Record<string, any>, TUsed extends PropertyKey
       this.#markUsedRuntime(k);
     }
 
-    const next = { ...defaults, ...this.props } as Omit<TProps, K> & Required<Pick<TProps, K>>;
+    const next = { ...defaults, ...this.props } as Omit<TProps, K> &
+      Required<Pick<TProps, K>>;
     return Object.assign(new PropsBuilder(next), next) as any;
   }
 
   /**
-   * Add data attributes (e.g. {foo: 'bar'} -> data-foo="bar"). Marks the original short
-   * keys as used at runtime so rest() won't duplicate them.
-   *
-   * @param attrs - The data attributes to add.
-   *
-   * @returns A new PropsBuilder with the added data attributes.
+   * Add data attributes (e.g. {foo: 'bar'} -> data-foo="bar"). Marks the
+   * original short keys as used at runtime so rest() won't duplicate them.
    *
    * @example
    *
@@ -413,6 +438,10 @@ class PropsBuilder<TProps extends Record<string, any>, TUsed extends PropertyKey
    * const dataAttrs = builder.withDataAttrs({ foo: "bar" });
    * // Result: { foo: "bar" }
    * ```
+   *
+   * @param attrs - The data attributes to add.
+   *
+   * @returns A new PropsBuilder with the added data attributes.
    */
   withDataAttrs(attrs: ExtractDataAttrs<TProps>): PropsBuilder<
     TProps & WithDataAttrs<ExtractDataAttrs<TProps>>,
@@ -445,12 +474,8 @@ class PropsBuilder<TProps extends Record<string, any>, TUsed extends PropertyKey
   }
 
   /**
-   * Explicitly mark any prop keys as used (runtime). Useful when you perform ad-hoc
-   * consumption and want rest() to omit keys.
-   *
-   * @param keys - The keys to mark as used.
-   *
-   * @returns A new PropsBuilder with the marked keys as used.
+   * Explicitly mark any prop keys as used (runtime). Useful when you perform
+   * ad-hoc consumption and want rest() to omit keys.
    *
    * @example
    *
@@ -459,8 +484,14 @@ class PropsBuilder<TProps extends Record<string, any>, TUsed extends PropertyKey
    * const used = builder.useKeys("foo");
    * // Result: { foo: "bar" }
    * ```
+   *
+   * @param keys - The keys to mark as used.
+   *
+   * @returns A new PropsBuilder with the marked keys as used.
    */
-  useKeys<KS extends keyof TProps>(...keys: KS[]): PropsBuilder<TProps, TUsed | KS> {
+  useKeys<KS extends keyof TProps>(
+    ...keys: KS[]
+  ): PropsBuilder<TProps, TUsed | KS> {
     for (const k of keys) this.#markUsedRuntime(k);
     return this as unknown as PropsBuilder<TProps, TUsed | KS>;
   }
@@ -471,8 +502,6 @@ class PropsBuilder<TProps extends Record<string, any>, TUsed extends PropertyKey
    * - Runtime: filters out keys in #usedKeys.
    * - Type: returns Omit<TProps, TUsed>.
    *
-   * @returns A new PropsBuilder with the omitted keys.
-   *
    * @example
    *
    * ```ts
@@ -480,6 +509,8 @@ class PropsBuilder<TProps extends Record<string, any>, TUsed extends PropertyKey
    * const omitted = builder.rest();
    * // Result: { foo: "bar" }
    * ```
+   *
+   * @returns A new PropsBuilder with the omitted keys.
    */
   rest(): Omit<TProps, TUsed> {
     const result: Partial<TProps> = {};
@@ -493,13 +524,10 @@ class PropsBuilder<TProps extends Record<string, any>, TUsed extends PropertyKey
 }
 
 /**
- * Builds a props object with the given props and applies the given transformations.
+ * Builds a props object with the given props and applies the given
+ * transformations.
  *
- * @template T - The type of props to build.
- *
- * @param props - The props object to build.
- *
- * @returns A props builder object with the given props and applied transformations.
+ * @category Utilities
  *
  * @example
  *
@@ -533,13 +561,20 @@ class PropsBuilder<TProps extends Record<string, any>, TUsed extends PropertyKey
  * </div>
  * ```
  *
- * @category Utilities
+ * @template T - The type of props to build.
+ *
+ * @param props - The props object to build.
+ *
+ * @returns A props builder object with the given props and applied
+ *   transformations.
  *
  * @subcategory Props
  *
  * @see {@link PropsBuilder} for the builder class.
  */
-export const usePropsBuilder = <TProps extends Record<string, any>>(props: TProps) => {
+export const usePropsBuilder = <TProps extends Record<string, any>>(
+  props: TProps
+) => {
   const state = $state({ ...props });
   return Object.assign(new PropsBuilder(state), state);
 };
@@ -547,11 +582,11 @@ export const usePropsBuilder = <TProps extends Record<string, any>>(props: TProp
 /**
  * Filters the given props object to only include keys that start with "data-".
  *
+ * @category Utilities
+ *
  * @param props - The props object to filter.
  *
  * @returns A new props object with only the keys that start with "data-".
- *
- * @category Utilities
  *
  * @subcategory Props
  *
@@ -559,7 +594,9 @@ export const usePropsBuilder = <TProps extends Record<string, any>>(props: TProp
  */
 export const dataAttrs = <T extends Record<string, any>>(props: T) => {
   // Filter keys that start with "data-"
-  return Object.fromEntries(Object.entries(props).filter(([key]) => key.startsWith("data-"))) as {
+  return Object.fromEntries(
+    Object.entries(props).filter(([key]) => key.startsWith("data-"))
+  ) as {
     [K in keyof T as K extends `data-${string}` ? K : never]: T[K];
   };
 };

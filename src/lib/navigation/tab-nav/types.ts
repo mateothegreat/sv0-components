@@ -5,3 +5,8 @@ export type TabNavProps<T> = {
   class?: string;
   onclick?: () => void;
 } & WithChildren;
+
+export interface TabContext<T> {
+  selected: T;
+  setSelected: (value: T) => void;
+}
