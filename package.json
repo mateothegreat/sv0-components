@@ -24,7 +24,7 @@
     "url": "https://github.com/mateothegreat/sv0-components.git"
   },
   "dependencies": {
-    "@sv0/stylesets": "workspace:*",
+    "@sv0/stylesets": "^0.2.0",
     "@sveltejs/adapter-node": "^6.0.8",
     "@sveltejs/adapter-static": "^4.0.2",
     "@sveltejs/kit": "^3.7.0",
