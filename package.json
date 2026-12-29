@@ -1,1465 +1,550 @@
 {
-  "svelte": "./src/index.ts",
-  "devDependencies": {
-    "@fontsource/rock-salt": "^5.3.0",
-    "@sv0/stylesets": "^0.2.0",
-    "arktype": "^2.2.3",
-    "runed": "^0.37.1",
-    "svelte-toolbelt": "^0.10.6",
-    "@faker-js/faker": "^10.6.0",
-    "@floating-ui/dom": "^1.8.0",
-    "@iconify/svelte": "^5.2.2",
-    "@internationalized/date": "^3.12.3",
-    "@sveltejs/vite-plugin-svelte": "^7.3.0",
-    "@tailwindcss/vite": "^4.3.3",
-    "@tanstack/svelte-table": "^9.2.3",
-    "@tanstack/table-core": "^9.2.3",
-    "@testing-library/jest-dom": "^7.0.1",
-    "@tsconfig/svelte": "^5.0.8",
-    "@vitest/browser": "^4.1.11",
-    "@vitest/coverage-v8": "^4.1.11",
-    "@wdio/cli": "^9.31.4",
-    "bits-ui": "^2.19.0",
-    "clsx": "^2.1.1",
-    "jsdom": "^30.0.1",
-    "layerchart": "^2.3.1",
-    "mode-watcher": "^1.1.0",
-    "playwright": "^1.62.1",
-    "prettier-plugin-svelte": "^4.1.1",
-    "prettier-plugin-tailwindcss": "^0.8.1",
-    "svelte": "^5.56.10",
-    "svelte-check": "^4.7.6",
-    "tailwind-merge": "^3.6.0",
-    "tailwind-variants": "^3.3.1",
-    "tailwindcss": "^4.3.3",
-    "tailwindcss-debug-screens": "^3.0.1",
-    "tsx": "^4.23.12",
-    "tw-animate-css": "^1.4.0",
-    "vaul-svelte": "^0.3.2",
-    "vite": "^8.2.2",
-    "vitest": "^4.1.11",
-    "vitest-browser-svelte": "^3.0.0"
+  "name": "@sv0/components",
+  "peerDependencies": {
+    "typescript": "~5.9.2"
   },
+  "scripts": {
+    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "build": "rm -rf dist && svelte-package && cp package.json dist",
+    "dev": "cd demo && npm run dev",
+    "package": "rm -rf dist && svelte-package",
+    "release": "npm run build && npm run package && npm publish --access public --provenance",
+    "format": "npx prettier -w .",
+    "test": "vitest run",
+    "test:watch": "vitest watch",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
+  },
+  "type": "module",
+  "version": "0.25.0",
+  "packageManager": "pnpm@12.31.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mateothegreat/sv0-components.git"
+  },
+  "dependencies": {
+    "@sv0/stylesets": "workspace:*",
+    "@sveltejs/adapter-node": "^6.0.8",
+    "@sveltejs/adapter-static": "^4.0.2",
+    "@sveltejs/kit": "^3.7.0",
+    "svelte": "^5.63.0",
+    "unplugin-icons": "^23.0.1"
+  },
+  "svelte": "./dist/src/index.js",
+  "devDependencies": {
+    "@faker-js/faker": "^10.6.0",
+    "@floating-ui/dom": "^1.8.1",
+    "@fontsource/rock-salt": "^6.0.0",
+    "@iconify/svelte": "^5.2.5",
+    "@internationalized/date": "^3.12.4",
+    "@sv0/stylesets": "^0.2.0",
+    "@sveltejs/package": "^4.0.1",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@tanstack/svelte-table": "^9.3.8",
+    "@tanstack/table-core": "^9.3.8",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/svelte": "^5.4.2",
+    "@tsconfig/svelte": "^5.0.9",
+    "@typescript-eslint/eslint-plugin": "^8.79.0",
+    "@typescript-eslint/parser": "^8.79.0",
+    "@typescript-eslint/typescript-estree": "^8.79.0",
+    "@vitest/browser": "^5.1.2",
+    "@vitest/browser-playwright": "^5.1.2",
+    "@vitest/coverage-v8": "^5.1.2",
+    "@wdio/cli": "^10.2.0",
+    "arktype": "^3.0.11",
+    "bits-ui": "^2.24.4",
+    "clsx": "^2.1.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-better-tailwindcss": "^4.12.0",
+    "eslint-plugin-jsdoc": "^65.10.4",
+    "eslint-plugin-markdown": "^5.1.0",
+    "eslint-plugin-svelte": "^3.24.1",
+    "jsdom": "^31.3.0",
+    "mode-watcher": "^1.1.0",
+    "playwright": "^1.66.1",
+    "prettier-plugin-svelte": "^4.2.0",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "runed": "^0.38.0",
+    "svelte-check": "^4.8.2",
+    "svelte-toolbelt": "^0.13.0",
+    "tailwind-merge": "^3.7.3",
+    "tailwind-variants": "^4.2.2",
+    "tailwindcss": "^4.3.5",
+    "tailwindcss-debug-screens": "^3.0.1",
+    "tsx": "^4.23.16",
+    "tw-animate-css": "^1.5.0",
+    "typescript-eslint": "^8.79.0",
+    "vaul-svelte": "1.0.0-next.7",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "vitest-browser-svelte": "^3.1.0"
+  },
+  "files": [
+    "theme"
+  ],
   "exports": {
     ".": {
-      "import": "./src/index.ts",
-      "require": "./src/index.ts",
-      "default": "./src/index.ts"
+      "types": "./dist/types/index.d.ts",
+      "svelte": "./dist/src/index.js",
+      "import": "./dist/src/index.js",
+      "default": "./dist/src/index.js"
     },
     "./*": {
-      "import": "./src/*",
-      "require": "./src/*",
-      "default": "./src/*"
+      "types": "./dist/types/*.d.ts",
+      "svelte": "./dist/src/*",
+      "default": "./dist/src/*"
     },
-    "./accordion": {
-      "import": "./src/accordion/index.ts",
-      "require": "./src/accordion/index.ts",
-      "default": "./src/accordion/index.ts"
-    },
-    "./accordion/*": {
-      "import": "./src/accordion/*",
-      "require": "./src/accordion/*",
-      "default": "./src/accordion/*"
+    "./*.svelte": {
+      "types": "./dist/types/*.d.svelte.ts",
+      "svelte": "./dist/src/*.svelte",
+      "default": "./dist/src/*.svelte"
     },
     "./attachments": {
-      "import": "./src/attachments/index.ts",
-      "require": "./src/attachments/index.ts",
-      "default": "./src/attachments/index.ts"
-    },
-    "./attachments/*": {
-      "import": "./src/attachments/*",
-      "require": "./src/attachments/*",
-      "default": "./src/attachments/*"
-    },
-    "./attachments/attachments/src/attachments": {
-      "import": "./src/attachments/attachments/src/attachments/index.ts",
-      "require": "./src/attachments/attachments/src/attachments/index.ts",
-      "default": "./src/attachments/attachments/src/attachments/index.ts"
-    },
-    "./attachments/attachments/src/attachments/*": {
-      "import": "./src/attachments/attachments/src/attachments/*",
-      "require": "./src/attachments/attachments/src/attachments/*",
-      "default": "./src/attachments/attachments/src/attachments/*"
-    },
-    "./attachments/attachments/src/attachments/click-outside": {
-      "import": "./src/attachments/attachments/src/attachments/click-outside/index.ts",
-      "require": "./src/attachments/attachments/src/attachments/click-outside/index.ts",
-      "default": "./src/attachments/attachments/src/attachments/click-outside/index.ts"
-    },
-    "./attachments/attachments/src/attachments/click-outside/*": {
-      "import": "./src/attachments/attachments/src/attachments/click-outside/*",
-      "require": "./src/attachments/attachments/src/attachments/click-outside/*",
-      "default": "./src/attachments/attachments/src/attachments/click-outside/*"
-    },
-    "./attachments/attachments/src/attachments/keyboard": {
-      "import": "./src/attachments/attachments/src/attachments/keyboard/index.ts",
-      "require": "./src/attachments/attachments/src/attachments/keyboard/index.ts",
-      "default": "./src/attachments/attachments/src/attachments/keyboard/index.ts"
-    },
-    "./attachments/attachments/src/attachments/keyboard/*": {
-      "import": "./src/attachments/attachments/src/attachments/keyboard/*",
-      "require": "./src/attachments/attachments/src/attachments/keyboard/*",
-      "default": "./src/attachments/attachments/src/attachments/keyboard/*"
-    },
-    "./attachments/attachments/src/attachments/prevent-scroll": {
-      "import": "./src/attachments/attachments/src/attachments/prevent-scroll/index.ts",
-      "require": "./src/attachments/attachments/src/attachments/prevent-scroll/index.ts",
-      "default": "./src/attachments/attachments/src/attachments/prevent-scroll/index.ts"
-    },
-    "./attachments/attachments/src/attachments/prevent-scroll/*": {
-      "import": "./src/attachments/attachments/src/attachments/prevent-scroll/*",
-      "require": "./src/attachments/attachments/src/attachments/prevent-scroll/*",
-      "default": "./src/attachments/attachments/src/attachments/prevent-scroll/*"
+      "types": "./dist/types/attachments/index.d.ts",
+      "svelte": "./dist/src/attachments/index.js",
+      "import": "./dist/src/attachments/index.js",
+      "default": "./dist/src/attachments/index.js"
     },
     "./attachments/drag-drop": {
-      "import": "./src/attachments/drag-drop/index.ts",
-      "require": "./src/attachments/drag-drop/index.ts",
-      "default": "./src/attachments/drag-drop/index.ts"
-    },
-    "./attachments/drag-drop/*": {
-      "import": "./src/attachments/drag-drop/*",
-      "require": "./src/attachments/drag-drop/*",
-      "default": "./src/attachments/drag-drop/*"
+      "types": "./dist/types/attachments/drag-drop/index.d.ts",
+      "svelte": "./dist/src/attachments/drag-drop/index.js",
+      "import": "./dist/src/attachments/drag-drop/index.js",
+      "default": "./dist/src/attachments/drag-drop/index.js"
     },
     "./attachments/keyboard": {
-      "import": "./src/attachments/keyboard/index.ts",
-      "require": "./src/attachments/keyboard/index.ts",
-      "default": "./src/attachments/keyboard/index.ts"
-    },
-    "./attachments/keyboard/*": {
-      "import": "./src/attachments/keyboard/*",
-      "require": "./src/attachments/keyboard/*",
-      "default": "./src/attachments/keyboard/*"
+      "types": "./dist/types/attachments/keyboard/index.d.ts",
+      "svelte": "./dist/src/attachments/keyboard/index.js",
+      "import": "./dist/src/attachments/keyboard/index.js",
+      "default": "./dist/src/attachments/keyboard/index.js"
     },
     "./attachments/keyboard/tmp": {
-      "import": "./src/attachments/keyboard/tmp/index.ts",
-      "require": "./src/attachments/keyboard/tmp/index.ts",
-      "default": "./src/attachments/keyboard/tmp/index.ts"
-    },
-    "./attachments/keyboard/tmp/*": {
-      "import": "./src/attachments/keyboard/tmp/*",
-      "require": "./src/attachments/keyboard/tmp/*",
-      "default": "./src/attachments/keyboard/tmp/*"
+      "types": "./dist/types/attachments/keyboard/tmp/index.d.ts",
+      "svelte": "./dist/src/attachments/keyboard/tmp/index.js",
+      "import": "./dist/src/attachments/keyboard/tmp/index.js",
+      "default": "./dist/src/attachments/keyboard/tmp/index.js"
     },
     "./attachments/popover": {
-      "import": "./src/attachments/popover/index.ts",
-      "require": "./src/attachments/popover/index.ts",
-      "default": "./src/attachments/popover/index.ts"
-    },
-    "./attachments/popover/*": {
-      "import": "./src/attachments/popover/*",
-      "require": "./src/attachments/popover/*",
-      "default": "./src/attachments/popover/*"
+      "types": "./dist/types/attachments/popover/index.d.ts",
+      "svelte": "./dist/src/attachments/popover/index.js",
+      "import": "./dist/src/attachments/popover/index.js",
+      "default": "./dist/src/attachments/popover/index.js"
     },
     "./attachments/prevent-scroll": {
-      "import": "./src/attachments/prevent-scroll/index.ts",
-      "require": "./src/attachments/prevent-scroll/index.ts",
-      "default": "./src/attachments/prevent-scroll/index.ts"
-    },
-    "./attachments/prevent-scroll/*": {
-      "import": "./src/attachments/prevent-scroll/*",
-      "require": "./src/attachments/prevent-scroll/*",
-      "default": "./src/attachments/prevent-scroll/*"
-    },
-    "./attachments/tmp/src/attachments": {
-      "import": "./src/attachments/tmp/src/attachments/index.ts",
-      "require": "./src/attachments/tmp/src/attachments/index.ts",
-      "default": "./src/attachments/tmp/src/attachments/index.ts"
-    },
-    "./attachments/tmp/src/attachments/*": {
-      "import": "./src/attachments/tmp/src/attachments/*",
-      "require": "./src/attachments/tmp/src/attachments/*",
-      "default": "./src/attachments/tmp/src/attachments/*"
-    },
-    "./attachments/tmp/src/attachments/click-outside": {
-      "import": "./src/attachments/tmp/src/attachments/click-outside/index.ts",
-      "require": "./src/attachments/tmp/src/attachments/click-outside/index.ts",
-      "default": "./src/attachments/tmp/src/attachments/click-outside/index.ts"
-    },
-    "./attachments/tmp/src/attachments/click-outside/*": {
-      "import": "./src/attachments/tmp/src/attachments/click-outside/*",
-      "require": "./src/attachments/tmp/src/attachments/click-outside/*",
-      "default": "./src/attachments/tmp/src/attachments/click-outside/*"
-    },
-    "./attachments/tmp/src/attachments/keyboard": {
-      "import": "./src/attachments/tmp/src/attachments/keyboard/index.ts",
-      "require": "./src/attachments/tmp/src/attachments/keyboard/index.ts",
-      "default": "./src/attachments/tmp/src/attachments/keyboard/index.ts"
-    },
-    "./attachments/tmp/src/attachments/keyboard/*": {
-      "import": "./src/attachments/tmp/src/attachments/keyboard/*",
-      "require": "./src/attachments/tmp/src/attachments/keyboard/*",
-      "default": "./src/attachments/tmp/src/attachments/keyboard/*"
-    },
-    "./attachments/tmp/src/attachments/prevent-scroll": {
-      "import": "./src/attachments/tmp/src/attachments/prevent-scroll/index.ts",
-      "require": "./src/attachments/tmp/src/attachments/prevent-scroll/index.ts",
-      "default": "./src/attachments/tmp/src/attachments/prevent-scroll/index.ts"
-    },
-    "./attachments/tmp/src/attachments/prevent-scroll/*": {
-      "import": "./src/attachments/tmp/src/attachments/prevent-scroll/*",
-      "require": "./src/attachments/tmp/src/attachments/prevent-scroll/*",
-      "default": "./src/attachments/tmp/src/attachments/prevent-scroll/*"
-    },
-    "./avatar": {
-      "import": "./src/avatar/index.ts",
-      "require": "./src/avatar/index.ts",
-      "default": "./src/avatar/index.ts"
-    },
-    "./avatar/*": {
-      "import": "./src/avatar/*",
-      "require": "./src/avatar/*",
-      "default": "./src/avatar/*"
-    },
-    "./badge": {
-      "import": "./src/badge/index.ts",
-      "require": "./src/badge/index.ts",
-      "default": "./src/badge/index.ts"
-    },
-    "./badge/*": {
-      "import": "./src/badge/*",
-      "require": "./src/badge/*",
-      "default": "./src/badge/*"
-    },
-    "./blog": {
-      "import": "./src/blog/index.ts",
-      "require": "./src/blog/index.ts",
-      "default": "./src/blog/index.ts"
-    },
-    "./blog/*": {
-      "import": "./src/blog/*",
-      "require": "./src/blog/*",
-      "default": "./src/blog/*"
-    },
-    "./blog/author": {
-      "import": "./src/blog/author/index.ts",
-      "require": "./src/blog/author/index.ts",
-      "default": "./src/blog/author/index.ts"
-    },
-    "./blog/author/*": {
-      "import": "./src/blog/author/*",
-      "require": "./src/blog/author/*",
-      "default": "./src/blog/author/*"
-    },
-    "./blog/features": {
-      "import": "./src/blog/features/index.ts",
-      "require": "./src/blog/features/index.ts",
-      "default": "./src/blog/features/index.ts"
-    },
-    "./blog/features/*": {
-      "import": "./src/blog/features/*",
-      "require": "./src/blog/features/*",
-      "default": "./src/blog/features/*"
-    },
-    "./blog/hero": {
-      "import": "./src/blog/hero/index.ts",
-      "require": "./src/blog/hero/index.ts",
-      "default": "./src/blog/hero/index.ts"
-    },
-    "./blog/hero/*": {
-      "import": "./src/blog/hero/*",
-      "require": "./src/blog/hero/*",
-      "default": "./src/blog/hero/*"
-    },
-    "./blog/list": {
-      "import": "./src/blog/list/index.ts",
-      "require": "./src/blog/list/index.ts",
-      "default": "./src/blog/list/index.ts"
-    },
-    "./blog/list/*": {
-      "import": "./src/blog/list/*",
-      "require": "./src/blog/list/*",
-      "default": "./src/blog/list/*"
-    },
-    "./blog/listing": {
-      "import": "./src/blog/listing/index.ts",
-      "require": "./src/blog/listing/index.ts",
-      "default": "./src/blog/listing/index.ts"
-    },
-    "./blog/listing/*": {
-      "import": "./src/blog/listing/*",
-      "require": "./src/blog/listing/*",
-      "default": "./src/blog/listing/*"
-    },
-    "./blog/post": {
-      "import": "./src/blog/post/index.ts",
-      "require": "./src/blog/post/index.ts",
-      "default": "./src/blog/post/index.ts"
-    },
-    "./blog/post/*": {
-      "import": "./src/blog/post/*",
-      "require": "./src/blog/post/*",
-      "default": "./src/blog/post/*"
-    },
-    "./blog/types": {
-      "import": "./src/blog/types/index.ts",
-      "require": "./src/blog/types/index.ts",
-      "default": "./src/blog/types/index.ts"
-    },
-    "./blog/types/*": {
-      "import": "./src/blog/types/*",
-      "require": "./src/blog/types/*",
-      "default": "./src/blog/types/*"
-    },
-    "./breadcrumbs": {
-      "import": "./src/breadcrumbs/index.ts",
-      "require": "./src/breadcrumbs/index.ts",
-      "default": "./src/breadcrumbs/index.ts"
-    },
-    "./breadcrumbs/*": {
-      "import": "./src/breadcrumbs/*",
-      "require": "./src/breadcrumbs/*",
-      "default": "./src/breadcrumbs/*"
-    },
-    "./button": {
-      "import": "./src/button/index.ts",
-      "require": "./src/button/index.ts",
-      "default": "./src/button/index.ts"
-    },
-    "./button/*": {
-      "import": "./src/button/*",
-      "require": "./src/button/*",
-      "default": "./src/button/*"
-    },
-    "./buttons/copy-button": {
-      "import": "./src/buttons/copy-button/index.ts",
-      "require": "./src/buttons/copy-button/index.ts",
-      "default": "./src/buttons/copy-button/index.ts"
-    },
-    "./buttons/copy-button/*": {
-      "import": "./src/buttons/copy-button/*",
-      "require": "./src/buttons/copy-button/*",
-      "default": "./src/buttons/copy-button/*"
-    },
-    "./card": {
-      "import": "./src/card/index.ts",
-      "require": "./src/card/index.ts",
-      "default": "./src/card/index.ts"
-    },
-    "./card/*": {
-      "import": "./src/card/*",
-      "require": "./src/card/*",
-      "default": "./src/card/*"
-    },
-    "./chart": {
-      "import": "./src/chart/index.ts",
-      "require": "./src/chart/index.ts",
-      "default": "./src/chart/index.ts"
-    },
-    "./chart/*": {
-      "import": "./src/chart/*",
-      "require": "./src/chart/*",
-      "default": "./src/chart/*"
-    },
-    "./checkbox": {
-      "import": "./src/checkbox/index.ts",
-      "require": "./src/checkbox/index.ts",
-      "default": "./src/checkbox/index.ts"
-    },
-    "./checkbox/*": {
-      "import": "./src/checkbox/*",
-      "require": "./src/checkbox/*",
-      "default": "./src/checkbox/*"
-    },
-    "./collapsible": {
-      "import": "./src/collapsible/index.ts",
-      "require": "./src/collapsible/index.ts",
-      "default": "./src/collapsible/index.ts"
-    },
-    "./collapsible/*": {
-      "import": "./src/collapsible/*",
-      "require": "./src/collapsible/*",
-      "default": "./src/collapsible/*"
+      "types": "./dist/types/attachments/prevent-scroll/index.d.ts",
+      "svelte": "./dist/src/attachments/prevent-scroll/index.js",
+      "import": "./dist/src/attachments/prevent-scroll/index.js",
+      "default": "./dist/src/attachments/prevent-scroll/index.js"
     },
     "./common": {
-      "import": "./src/common/index.ts",
-      "require": "./src/common/index.ts",
-      "default": "./src/common/index.ts"
-    },
-    "./common/*": {
-      "import": "./src/common/*",
-      "require": "./src/common/*",
-      "default": "./src/common/*"
+      "types": "./dist/types/common/index.d.ts",
+      "svelte": "./dist/src/common/index.js",
+      "import": "./dist/src/common/index.js",
+      "default": "./dist/src/common/index.js"
     },
     "./content/blog": {
-      "import": "./src/content/blog/index.ts",
-      "require": "./src/content/blog/index.ts",
-      "default": "./src/content/blog/index.ts"
-    },
-    "./content/blog/*": {
-      "import": "./src/content/blog/*",
-      "require": "./src/content/blog/*",
-      "default": "./src/content/blog/*"
+      "types": "./dist/types/content/blog/index.d.ts",
+      "svelte": "./dist/src/content/blog/index.js",
+      "import": "./dist/src/content/blog/index.js",
+      "default": "./dist/src/content/blog/index.js"
     },
     "./content/blog/author": {
-      "import": "./src/content/blog/author/index.ts",
-      "require": "./src/content/blog/author/index.ts",
-      "default": "./src/content/blog/author/index.ts"
-    },
-    "./content/blog/author/*": {
-      "import": "./src/content/blog/author/*",
-      "require": "./src/content/blog/author/*",
-      "default": "./src/content/blog/author/*"
+      "types": "./dist/types/content/blog/author/index.d.ts",
+      "svelte": "./dist/src/content/blog/author/index.js",
+      "import": "./dist/src/content/blog/author/index.js",
+      "default": "./dist/src/content/blog/author/index.js"
     },
     "./content/blog/features": {
-      "import": "./src/content/blog/features/index.ts",
-      "require": "./src/content/blog/features/index.ts",
-      "default": "./src/content/blog/features/index.ts"
-    },
-    "./content/blog/features/*": {
-      "import": "./src/content/blog/features/*",
-      "require": "./src/content/blog/features/*",
-      "default": "./src/content/blog/features/*"
+      "types": "./dist/types/content/blog/features/index.d.ts",
+      "svelte": "./dist/src/content/blog/features/index.js",
+      "import": "./dist/src/content/blog/features/index.js",
+      "default": "./dist/src/content/blog/features/index.js"
     },
     "./content/blog/hero": {
-      "import": "./src/content/blog/hero/index.ts",
-      "require": "./src/content/blog/hero/index.ts",
-      "default": "./src/content/blog/hero/index.ts"
-    },
-    "./content/blog/hero/*": {
-      "import": "./src/content/blog/hero/*",
-      "require": "./src/content/blog/hero/*",
-      "default": "./src/content/blog/hero/*"
+      "types": "./dist/types/content/blog/hero/index.d.ts",
+      "svelte": "./dist/src/content/blog/hero/index.js",
+      "import": "./dist/src/content/blog/hero/index.js",
+      "default": "./dist/src/content/blog/hero/index.js"
     },
     "./content/blog/list": {
-      "import": "./src/content/blog/list/index.ts",
-      "require": "./src/content/blog/list/index.ts",
-      "default": "./src/content/blog/list/index.ts"
-    },
-    "./content/blog/list/*": {
-      "import": "./src/content/blog/list/*",
-      "require": "./src/content/blog/list/*",
-      "default": "./src/content/blog/list/*"
+      "types": "./dist/types/content/blog/list/index.d.ts",
+      "svelte": "./dist/src/content/blog/list/index.js",
+      "import": "./dist/src/content/blog/list/index.js",
+      "default": "./dist/src/content/blog/list/index.js"
     },
     "./content/blog/listing": {
-      "import": "./src/content/blog/listing/index.ts",
-      "require": "./src/content/blog/listing/index.ts",
-      "default": "./src/content/blog/listing/index.ts"
-    },
-    "./content/blog/listing/*": {
-      "import": "./src/content/blog/listing/*",
-      "require": "./src/content/blog/listing/*",
-      "default": "./src/content/blog/listing/*"
+      "types": "./dist/types/content/blog/listing/index.d.ts",
+      "svelte": "./dist/src/content/blog/listing/index.js",
+      "import": "./dist/src/content/blog/listing/index.js",
+      "default": "./dist/src/content/blog/listing/index.js"
     },
     "./content/blog/post": {
-      "import": "./src/content/blog/post/index.ts",
-      "require": "./src/content/blog/post/index.ts",
-      "default": "./src/content/blog/post/index.ts"
-    },
-    "./content/blog/post/*": {
-      "import": "./src/content/blog/post/*",
-      "require": "./src/content/blog/post/*",
-      "default": "./src/content/blog/post/*"
+      "types": "./dist/types/content/blog/post/index.d.ts",
+      "svelte": "./dist/src/content/blog/post/index.js",
+      "import": "./dist/src/content/blog/post/index.js",
+      "default": "./dist/src/content/blog/post/index.js"
     },
     "./content/blog/types": {
-      "import": "./src/content/blog/types/index.ts",
-      "require": "./src/content/blog/types/index.ts",
-      "default": "./src/content/blog/types/index.ts"
-    },
-    "./content/blog/types/*": {
-      "import": "./src/content/blog/types/*",
-      "require": "./src/content/blog/types/*",
-      "default": "./src/content/blog/types/*"
+      "types": "./dist/types/content/blog/types/index.d.ts",
+      "svelte": "./dist/src/content/blog/types/index.js",
+      "import": "./dist/src/content/blog/types/index.js",
+      "default": "./dist/src/content/blog/types/index.js"
     },
     "./content/faq": {
-      "import": "./src/content/faq/index.ts",
-      "require": "./src/content/faq/index.ts",
-      "default": "./src/content/faq/index.ts"
-    },
-    "./content/faq/*": {
-      "import": "./src/content/faq/*",
-      "require": "./src/content/faq/*",
-      "default": "./src/content/faq/*"
+      "types": "./dist/types/content/faq/index.d.ts",
+      "svelte": "./dist/src/content/faq/index.js",
+      "import": "./dist/src/content/faq/index.js",
+      "default": "./dist/src/content/faq/index.js"
     },
     "./content/headline": {
-      "import": "./src/content/headline/index.ts",
-      "require": "./src/content/headline/index.ts",
-      "default": "./src/content/headline/index.ts"
-    },
-    "./content/headline/*": {
-      "import": "./src/content/headline/*",
-      "require": "./src/content/headline/*",
-      "default": "./src/content/headline/*"
-    },
-    "./context-menu": {
-      "import": "./src/context-menu/index.ts",
-      "require": "./src/context-menu/index.ts",
-      "default": "./src/context-menu/index.ts"
-    },
-    "./context-menu/*": {
-      "import": "./src/context-menu/*",
-      "require": "./src/context-menu/*",
-      "default": "./src/context-menu/*"
-    },
-    "./data-table": {
-      "import": "./src/data-table/index.ts",
-      "require": "./src/data-table/index.ts",
-      "default": "./src/data-table/index.ts"
-    },
-    "./data-table/*": {
-      "import": "./src/data-table/*",
-      "require": "./src/data-table/*",
-      "default": "./src/data-table/*"
-    },
-    "./demo": {
-      "import": "./src/demo/index.ts",
-      "require": "./src/demo/index.ts",
-      "default": "./src/demo/index.ts"
-    },
-    "./demo/*": {
-      "import": "./src/demo/*",
-      "require": "./src/demo/*",
-      "default": "./src/demo/*"
+      "types": "./dist/types/content/headline/index.d.ts",
+      "svelte": "./dist/src/content/headline/index.js",
+      "import": "./dist/src/content/headline/index.js",
+      "default": "./dist/src/content/headline/index.js"
     },
     "./demos": {
-      "import": "./src/demos/index.ts",
-      "require": "./src/demos/index.ts",
-      "default": "./src/demos/index.ts"
-    },
-    "./demos/*": {
-      "import": "./src/demos/*",
-      "require": "./src/demos/*",
-      "default": "./src/demos/*"
-    },
-    "./dialog": {
-      "import": "./src/dialog/index.ts",
-      "require": "./src/dialog/index.ts",
-      "default": "./src/dialog/index.ts"
-    },
-    "./dialog/*": {
-      "import": "./src/dialog/*",
-      "require": "./src/dialog/*",
-      "default": "./src/dialog/*"
+      "types": "./dist/types/demos/index.d.ts",
+      "svelte": "./dist/src/demos/index.js",
+      "import": "./dist/src/demos/index.js",
+      "default": "./dist/src/demos/index.js"
     },
     "./display/avatar": {
-      "import": "./src/display/avatar/index.ts",
-      "require": "./src/display/avatar/index.ts",
-      "default": "./src/display/avatar/index.ts"
-    },
-    "./display/avatar/*": {
-      "import": "./src/display/avatar/*",
-      "require": "./src/display/avatar/*",
-      "default": "./src/display/avatar/*"
+      "types": "./dist/types/display/avatar/index.d.ts",
+      "svelte": "./dist/src/display/avatar/index.js",
+      "import": "./dist/src/display/avatar/index.js",
+      "default": "./dist/src/display/avatar/index.js"
     },
     "./display/badge": {
-      "import": "./src/display/badge/index.ts",
-      "require": "./src/display/badge/index.ts",
-      "default": "./src/display/badge/index.ts"
-    },
-    "./display/badge/*": {
-      "import": "./src/display/badge/*",
-      "require": "./src/display/badge/*",
-      "default": "./src/display/badge/*"
+      "types": "./dist/types/display/badge/index.d.ts",
+      "svelte": "./dist/src/display/badge/index.js",
+      "import": "./dist/src/display/badge/index.js",
+      "default": "./dist/src/display/badge/index.js"
     },
     "./display/breadcrumbs": {
-      "import": "./src/display/breadcrumbs/index.ts",
-      "require": "./src/display/breadcrumbs/index.ts",
-      "default": "./src/display/breadcrumbs/index.ts"
-    },
-    "./display/breadcrumbs/*": {
-      "import": "./src/display/breadcrumbs/*",
-      "require": "./src/display/breadcrumbs/*",
-      "default": "./src/display/breadcrumbs/*"
+      "types": "./dist/types/display/breadcrumbs/index.d.ts",
+      "svelte": "./dist/src/display/breadcrumbs/index.js",
+      "import": "./dist/src/display/breadcrumbs/index.js",
+      "default": "./dist/src/display/breadcrumbs/index.js"
     },
     "./display/callout": {
-      "import": "./src/display/callout/index.ts",
-      "require": "./src/display/callout/index.ts",
-      "default": "./src/display/callout/index.ts"
-    },
-    "./display/callout/*": {
-      "import": "./src/display/callout/*",
-      "require": "./src/display/callout/*",
-      "default": "./src/display/callout/*"
+      "types": "./dist/types/display/callout/index.d.ts",
+      "svelte": "./dist/src/display/callout/index.js",
+      "import": "./dist/src/display/callout/index.js",
+      "default": "./dist/src/display/callout/index.js"
     },
     "./display/card": {
-      "import": "./src/display/card/index.ts",
-      "require": "./src/display/card/index.ts",
-      "default": "./src/display/card/index.ts"
-    },
-    "./display/card/*": {
-      "import": "./src/display/card/*",
-      "require": "./src/display/card/*",
-      "default": "./src/display/card/*"
-    },
-    "./display/chart": {
-      "import": "./src/display/chart/index.ts",
-      "require": "./src/display/chart/index.ts",
-      "default": "./src/display/chart/index.ts"
-    },
-    "./display/chart/*": {
-      "import": "./src/display/chart/*",
-      "require": "./src/display/chart/*",
-      "default": "./src/display/chart/*"
+      "types": "./dist/types/display/card/index.d.ts",
+      "svelte": "./dist/src/display/card/index.js",
+      "import": "./dist/src/display/card/index.js",
+      "default": "./dist/src/display/card/index.js"
     },
     "./display/collapsible": {
-      "import": "./src/display/collapsible/index.ts",
-      "require": "./src/display/collapsible/index.ts",
-      "default": "./src/display/collapsible/index.ts"
-    },
-    "./display/collapsible/*": {
-      "import": "./src/display/collapsible/*",
-      "require": "./src/display/collapsible/*",
-      "default": "./src/display/collapsible/*"
+      "types": "./dist/types/display/collapsible/index.d.ts",
+      "svelte": "./dist/src/display/collapsible/index.js",
+      "import": "./dist/src/display/collapsible/index.js",
+      "default": "./dist/src/display/collapsible/index.js"
     },
     "./display/comparator": {
-      "import": "./src/display/comparator/index.ts",
-      "require": "./src/display/comparator/index.ts",
-      "default": "./src/display/comparator/index.ts"
-    },
-    "./display/comparator/*": {
-      "import": "./src/display/comparator/*",
-      "require": "./src/display/comparator/*",
-      "default": "./src/display/comparator/*"
+      "types": "./dist/types/display/comparator/index.d.ts",
+      "svelte": "./dist/src/display/comparator/index.js",
+      "import": "./dist/src/display/comparator/index.js",
+      "default": "./dist/src/display/comparator/index.js"
     },
     "./display/comparator/types": {
-      "import": "./src/display/comparator/types/index.ts",
-      "require": "./src/display/comparator/types/index.ts",
-      "default": "./src/display/comparator/types/index.ts"
-    },
-    "./display/comparator/types/*": {
-      "import": "./src/display/comparator/types/*",
-      "require": "./src/display/comparator/types/*",
-      "default": "./src/display/comparator/types/*"
+      "types": "./dist/types/display/comparator/types/index.d.ts",
+      "svelte": "./dist/src/display/comparator/types/index.js",
+      "import": "./dist/src/display/comparator/types/index.js",
+      "default": "./dist/src/display/comparator/types/index.js"
     },
     "./display/context-menu": {
-      "import": "./src/display/context-menu/index.ts",
-      "require": "./src/display/context-menu/index.ts",
-      "default": "./src/display/context-menu/index.ts"
-    },
-    "./display/context-menu/*": {
-      "import": "./src/display/context-menu/*",
-      "require": "./src/display/context-menu/*",
-      "default": "./src/display/context-menu/*"
+      "types": "./dist/types/display/context-menu/index.d.ts",
+      "svelte": "./dist/src/display/context-menu/index.js",
+      "import": "./dist/src/display/context-menu/index.js",
+      "default": "./dist/src/display/context-menu/index.js"
     },
     "./display/data-table": {
-      "import": "./src/display/data-table/index.ts",
-      "require": "./src/display/data-table/index.ts",
-      "default": "./src/display/data-table/index.ts"
-    },
-    "./display/data-table/*": {
-      "import": "./src/display/data-table/*",
-      "require": "./src/display/data-table/*",
-      "default": "./src/display/data-table/*"
+      "types": "./dist/types/display/data-table/index.d.ts",
+      "svelte": "./dist/src/display/data-table/index.js",
+      "import": "./dist/src/display/data-table/index.js",
+      "default": "./dist/src/display/data-table/index.js"
     },
     "./display/drawer": {
-      "import": "./src/display/drawer/index.ts",
-      "require": "./src/display/drawer/index.ts",
-      "default": "./src/display/drawer/index.ts"
-    },
-    "./display/drawer/*": {
-      "import": "./src/display/drawer/*",
-      "require": "./src/display/drawer/*",
-      "default": "./src/display/drawer/*"
+      "types": "./dist/types/display/drawer/index.d.ts",
+      "svelte": "./dist/src/display/drawer/index.js",
+      "import": "./dist/src/display/drawer/index.js",
+      "default": "./dist/src/display/drawer/index.js"
     },
     "./display/dropdown-menu": {
-      "import": "./src/display/dropdown-menu/index.ts",
-      "require": "./src/display/dropdown-menu/index.ts",
-      "default": "./src/display/dropdown-menu/index.ts"
-    },
-    "./display/dropdown-menu/*": {
-      "import": "./src/display/dropdown-menu/*",
-      "require": "./src/display/dropdown-menu/*",
-      "default": "./src/display/dropdown-menu/*"
+      "types": "./dist/types/display/dropdown-menu/index.d.ts",
+      "svelte": "./dist/src/display/dropdown-menu/index.js",
+      "import": "./dist/src/display/dropdown-menu/index.js",
+      "default": "./dist/src/display/dropdown-menu/index.js"
     },
     "./display/empty-state": {
-      "import": "./src/display/empty-state/index.ts",
-      "require": "./src/display/empty-state/index.ts",
-      "default": "./src/display/empty-state/index.ts"
-    },
-    "./display/empty-state/*": {
-      "import": "./src/display/empty-state/*",
-      "require": "./src/display/empty-state/*",
-      "default": "./src/display/empty-state/*"
+      "types": "./dist/types/display/empty-state/index.d.ts",
+      "svelte": "./dist/src/display/empty-state/index.js",
+      "import": "./dist/src/display/empty-state/index.js",
+      "default": "./dist/src/display/empty-state/index.js"
     },
     "./display/icons": {
-      "import": "./src/display/icons/index.ts",
-      "require": "./src/display/icons/index.ts",
-      "default": "./src/display/icons/index.ts"
-    },
-    "./display/icons/*": {
-      "import": "./src/display/icons/*",
-      "require": "./src/display/icons/*",
-      "default": "./src/display/icons/*"
+      "types": "./dist/types/display/icons/index.d.ts",
+      "svelte": "./dist/src/display/icons/index.js",
+      "import": "./dist/src/display/icons/index.js",
+      "default": "./dist/src/display/icons/index.js"
     },
     "./display/label": {
-      "import": "./src/display/label/index.ts",
-      "require": "./src/display/label/index.ts",
-      "default": "./src/display/label/index.ts"
-    },
-    "./display/label/*": {
-      "import": "./src/display/label/*",
-      "require": "./src/display/label/*",
-      "default": "./src/display/label/*"
-    },
-    "./display/link": {
-      "import": "./src/display/link/index.ts",
-      "require": "./src/display/link/index.ts",
-      "default": "./src/display/link/index.ts"
-    },
-    "./display/link/*": {
-      "import": "./src/display/link/*",
-      "require": "./src/display/link/*",
-      "default": "./src/display/link/*"
+      "types": "./dist/types/display/label/index.d.ts",
+      "svelte": "./dist/src/display/label/index.js",
+      "import": "./dist/src/display/label/index.js",
+      "default": "./dist/src/display/label/index.js"
     },
     "./display/popover": {
-      "import": "./src/display/popover/index.ts",
-      "require": "./src/display/popover/index.ts",
-      "default": "./src/display/popover/index.ts"
-    },
-    "./display/popover/*": {
-      "import": "./src/display/popover/*",
-      "require": "./src/display/popover/*",
-      "default": "./src/display/popover/*"
+      "types": "./dist/types/display/popover/index.d.ts",
+      "svelte": "./dist/src/display/popover/index.js",
+      "import": "./dist/src/display/popover/index.js",
+      "default": "./dist/src/display/popover/index.js"
     },
     "./display/portal": {
-      "import": "./src/display/portal/index.ts",
-      "require": "./src/display/portal/index.ts",
-      "default": "./src/display/portal/index.ts"
-    },
-    "./display/portal/*": {
-      "import": "./src/display/portal/*",
-      "require": "./src/display/portal/*",
-      "default": "./src/display/portal/*"
+      "types": "./dist/types/display/portal/index.d.ts",
+      "svelte": "./dist/src/display/portal/index.js",
+      "import": "./dist/src/display/portal/index.js",
+      "default": "./dist/src/display/portal/index.js"
     },
     "./display/progress": {
-      "import": "./src/display/progress/index.ts",
-      "require": "./src/display/progress/index.ts",
-      "default": "./src/display/progress/index.ts"
-    },
-    "./display/progress/*": {
-      "import": "./src/display/progress/*",
-      "require": "./src/display/progress/*",
-      "default": "./src/display/progress/*"
+      "types": "./dist/types/display/progress/index.d.ts",
+      "svelte": "./dist/src/display/progress/index.js",
+      "import": "./dist/src/display/progress/index.js",
+      "default": "./dist/src/display/progress/index.js"
     },
     "./display/separator": {
-      "import": "./src/display/separator/index.ts",
-      "require": "./src/display/separator/index.ts",
-      "default": "./src/display/separator/index.ts"
-    },
-    "./display/separator/*": {
-      "import": "./src/display/separator/*",
-      "require": "./src/display/separator/*",
-      "default": "./src/display/separator/*"
+      "types": "./dist/types/display/separator/index.d.ts",
+      "svelte": "./dist/src/display/separator/index.js",
+      "import": "./dist/src/display/separator/index.js",
+      "default": "./dist/src/display/separator/index.js"
     },
     "./display/sheet": {
-      "import": "./src/display/sheet/index.ts",
-      "require": "./src/display/sheet/index.ts",
-      "default": "./src/display/sheet/index.ts"
-    },
-    "./display/sheet/*": {
-      "import": "./src/display/sheet/*",
-      "require": "./src/display/sheet/*",
-      "default": "./src/display/sheet/*"
+      "types": "./dist/types/display/sheet/index.d.ts",
+      "svelte": "./dist/src/display/sheet/index.js",
+      "import": "./dist/src/display/sheet/index.js",
+      "default": "./dist/src/display/sheet/index.js"
     },
     "./display/skeleton": {
-      "import": "./src/display/skeleton/index.ts",
-      "require": "./src/display/skeleton/index.ts",
-      "default": "./src/display/skeleton/index.ts"
-    },
-    "./display/skeleton/*": {
-      "import": "./src/display/skeleton/*",
-      "require": "./src/display/skeleton/*",
-      "default": "./src/display/skeleton/*"
+      "types": "./dist/types/display/skeleton/index.d.ts",
+      "svelte": "./dist/src/display/skeleton/index.js",
+      "import": "./dist/src/display/skeleton/index.js",
+      "default": "./dist/src/display/skeleton/index.js"
     },
     "./display/table": {
-      "import": "./src/display/table/index.ts",
-      "require": "./src/display/table/index.ts",
-      "default": "./src/display/table/index.ts"
-    },
-    "./display/table/*": {
-      "import": "./src/display/table/*",
-      "require": "./src/display/table/*",
-      "default": "./src/display/table/*"
+      "types": "./dist/types/display/table/index.d.ts",
+      "svelte": "./dist/src/display/table/index.js",
+      "import": "./dist/src/display/table/index.js",
+      "default": "./dist/src/display/table/index.js"
     },
     "./display/tabs": {
-      "import": "./src/display/tabs/index.ts",
-      "require": "./src/display/tabs/index.ts",
-      "default": "./src/display/tabs/index.ts"
-    },
-    "./display/tabs/*": {
-      "import": "./src/display/tabs/*",
-      "require": "./src/display/tabs/*",
-      "default": "./src/display/tabs/*"
+      "types": "./dist/types/display/tabs/index.d.ts",
+      "svelte": "./dist/src/display/tabs/index.js",
+      "import": "./dist/src/display/tabs/index.js",
+      "default": "./dist/src/display/tabs/index.js"
     },
     "./display/tag": {
-      "import": "./src/display/tag/index.ts",
-      "require": "./src/display/tag/index.ts",
-      "default": "./src/display/tag/index.ts"
-    },
-    "./display/tag/*": {
-      "import": "./src/display/tag/*",
-      "require": "./src/display/tag/*",
-      "default": "./src/display/tag/*"
+      "types": "./dist/types/display/tag/index.d.ts",
+      "svelte": "./dist/src/display/tag/index.js",
+      "import": "./dist/src/display/tag/index.js",
+      "default": "./dist/src/display/tag/index.js"
     },
     "./display/tooltip": {
-      "import": "./src/display/tooltip/index.ts",
-      "require": "./src/display/tooltip/index.ts",
-      "default": "./src/display/tooltip/index.ts"
-    },
-    "./display/tooltip/*": {
-      "import": "./src/display/tooltip/*",
-      "require": "./src/display/tooltip/*",
-      "default": "./src/display/tooltip/*"
+      "types": "./dist/types/display/tooltip/index.d.ts",
+      "svelte": "./dist/src/display/tooltip/index.js",
+      "import": "./dist/src/display/tooltip/index.js",
+      "default": "./dist/src/display/tooltip/index.js"
     },
     "./display/tour": {
-      "import": "./src/display/tour/index.ts",
-      "require": "./src/display/tour/index.ts",
-      "default": "./src/display/tour/index.ts"
-    },
-    "./display/tour/*": {
-      "import": "./src/display/tour/*",
-      "require": "./src/display/tour/*",
-      "default": "./src/display/tour/*"
-    },
-    "./drawer": {
-      "import": "./src/drawer/index.ts",
-      "require": "./src/drawer/index.ts",
-      "default": "./src/drawer/index.ts"
-    },
-    "./drawer/*": {
-      "import": "./src/drawer/*",
-      "require": "./src/drawer/*",
-      "default": "./src/drawer/*"
-    },
-    "./dropdown-menu": {
-      "import": "./src/dropdown-menu/index.ts",
-      "require": "./src/dropdown-menu/index.ts",
-      "default": "./src/dropdown-menu/index.ts"
-    },
-    "./dropdown-menu/*": {
-      "import": "./src/dropdown-menu/*",
-      "require": "./src/dropdown-menu/*",
-      "default": "./src/dropdown-menu/*"
-    },
-    "./editable-input": {
-      "import": "./src/editable-input/index.ts",
-      "require": "./src/editable-input/index.ts",
-      "default": "./src/editable-input/index.ts"
-    },
-    "./editable-input/*": {
-      "import": "./src/editable-input/*",
-      "require": "./src/editable-input/*",
-      "default": "./src/editable-input/*"
-    },
-    "./editors/block": {
-      "import": "./src/editors/block/index.ts",
-      "require": "./src/editors/block/index.ts",
-      "default": "./src/editors/block/index.ts"
-    },
-    "./editors/block/*": {
-      "import": "./src/editors/block/*",
-      "require": "./src/editors/block/*",
-      "default": "./src/editors/block/*"
-    },
-    "./empty-state": {
-      "import": "./src/empty-state/index.ts",
-      "require": "./src/empty-state/index.ts",
-      "default": "./src/empty-state/index.ts"
-    },
-    "./empty-state/*": {
-      "import": "./src/empty-state/*",
-      "require": "./src/empty-state/*",
-      "default": "./src/empty-state/*"
+      "types": "./dist/types/display/tour/index.d.ts",
+      "svelte": "./dist/src/display/tour/index.js",
+      "import": "./dist/src/display/tour/index.js",
+      "default": "./dist/src/display/tour/index.js"
     },
     "./forms/checkbox": {
-      "import": "./src/forms/checkbox/index.ts",
-      "require": "./src/forms/checkbox/index.ts",
-      "default": "./src/forms/checkbox/index.ts"
-    },
-    "./forms/checkbox/*": {
-      "import": "./src/forms/checkbox/*",
-      "require": "./src/forms/checkbox/*",
-      "default": "./src/forms/checkbox/*"
+      "types": "./dist/types/forms/checkbox/index.d.ts",
+      "svelte": "./dist/src/forms/checkbox/index.js",
+      "import": "./dist/src/forms/checkbox/index.js",
+      "default": "./dist/src/forms/checkbox/index.js"
     },
     "./forms/editable-input": {
-      "import": "./src/forms/editable-input/index.ts",
-      "require": "./src/forms/editable-input/index.ts",
-      "default": "./src/forms/editable-input/index.ts"
-    },
-    "./forms/editable-input/*": {
-      "import": "./src/forms/editable-input/*",
-      "require": "./src/forms/editable-input/*",
-      "default": "./src/forms/editable-input/*"
+      "types": "./dist/types/forms/editable-input/index.d.ts",
+      "svelte": "./dist/src/forms/editable-input/index.js",
+      "import": "./dist/src/forms/editable-input/index.js",
+      "default": "./dist/src/forms/editable-input/index.js"
     },
     "./forms/field": {
-      "import": "./src/forms/field/index.ts",
-      "require": "./src/forms/field/index.ts",
-      "default": "./src/forms/field/index.ts"
-    },
-    "./forms/field/*": {
-      "import": "./src/forms/field/*",
-      "require": "./src/forms/field/*",
-      "default": "./src/forms/field/*"
+      "types": "./dist/types/forms/field/index.d.ts",
+      "svelte": "./dist/src/forms/field/index.js",
+      "import": "./dist/src/forms/field/index.js",
+      "default": "./dist/src/forms/field/index.js"
     },
     "./forms/input": {
-      "import": "./src/forms/input/index.ts",
-      "require": "./src/forms/input/index.ts",
-      "default": "./src/forms/input/index.ts"
-    },
-    "./forms/input/*": {
-      "import": "./src/forms/input/*",
-      "require": "./src/forms/input/*",
-      "default": "./src/forms/input/*"
+      "types": "./dist/types/forms/input/index.d.ts",
+      "svelte": "./dist/src/forms/input/index.js",
+      "import": "./dist/src/forms/input/index.js",
+      "default": "./dist/src/forms/input/index.js"
     },
     "./forms/label": {
-      "import": "./src/forms/label/index.ts",
-      "require": "./src/forms/label/index.ts",
-      "default": "./src/forms/label/index.ts"
-    },
-    "./forms/label/*": {
-      "import": "./src/forms/label/*",
-      "require": "./src/forms/label/*",
-      "default": "./src/forms/label/*"
+      "types": "./dist/types/forms/label/index.d.ts",
+      "svelte": "./dist/src/forms/label/index.js",
+      "import": "./dist/src/forms/label/index.js",
+      "default": "./dist/src/forms/label/index.js"
     },
     "./forms/password": {
-      "import": "./src/forms/password/index.ts",
-      "require": "./src/forms/password/index.ts",
-      "default": "./src/forms/password/index.ts"
-    },
-    "./forms/password/*": {
-      "import": "./src/forms/password/*",
-      "require": "./src/forms/password/*",
-      "default": "./src/forms/password/*"
+      "types": "./dist/types/forms/password/index.d.ts",
+      "svelte": "./dist/src/forms/password/index.js",
+      "import": "./dist/src/forms/password/index.js",
+      "default": "./dist/src/forms/password/index.js"
     },
     "./forms/select": {
-      "import": "./src/forms/select/index.ts",
-      "require": "./src/forms/select/index.ts",
-      "default": "./src/forms/select/index.ts"
-    },
-    "./forms/select/*": {
-      "import": "./src/forms/select/*",
-      "require": "./src/forms/select/*",
-      "default": "./src/forms/select/*"
+      "types": "./dist/types/forms/select/index.d.ts",
+      "svelte": "./dist/src/forms/select/index.js",
+      "import": "./dist/src/forms/select/index.js",
+      "default": "./dist/src/forms/select/index.js"
     },
     "./forms/slider": {
-      "import": "./src/forms/slider/index.ts",
-      "require": "./src/forms/slider/index.ts",
-      "default": "./src/forms/slider/index.ts"
-    },
-    "./forms/slider/*": {
-      "import": "./src/forms/slider/*",
-      "require": "./src/forms/slider/*",
-      "default": "./src/forms/slider/*"
+      "types": "./dist/types/forms/slider/index.d.ts",
+      "svelte": "./dist/src/forms/slider/index.js",
+      "import": "./dist/src/forms/slider/index.js",
+      "default": "./dist/src/forms/slider/index.js"
     },
     "./forms/toggle": {
-      "import": "./src/forms/toggle/index.ts",
-      "require": "./src/forms/toggle/index.ts",
-      "default": "./src/forms/toggle/index.ts"
-    },
-    "./forms/toggle/*": {
-      "import": "./src/forms/toggle/*",
-      "require": "./src/forms/toggle/*",
-      "default": "./src/forms/toggle/*"
-    },
-    "./hooks": {
-      "import": "./src/hooks/index.ts",
-      "require": "./src/hooks/index.ts",
-      "default": "./src/hooks/index.ts"
-    },
-    "./hooks/*": {
-      "import": "./src/hooks/*",
-      "require": "./src/hooks/*",
-      "default": "./src/hooks/*"
-    },
-    "./icons": {
-      "import": "./src/icons/index.ts",
-      "require": "./src/icons/index.ts",
-      "default": "./src/icons/index.ts"
-    },
-    "./icons/*": {
-      "import": "./src/icons/*",
-      "require": "./src/icons/*",
-      "default": "./src/icons/*"
-    },
-    "./input": {
-      "import": "./src/input/index.ts",
-      "require": "./src/input/index.ts",
-      "default": "./src/input/index.ts"
-    },
-    "./input/*": {
-      "import": "./src/input/*",
-      "require": "./src/input/*",
-      "default": "./src/input/*"
-    },
-    "./inquiry/quiz": {
-      "import": "./src/inquiry/quiz/index.ts",
-      "require": "./src/inquiry/quiz/index.ts",
-      "default": "./src/inquiry/quiz/index.ts"
-    },
-    "./inquiry/quiz/*": {
-      "import": "./src/inquiry/quiz/*",
-      "require": "./src/inquiry/quiz/*",
-      "default": "./src/inquiry/quiz/*"
-    },
-    "./inquiry/quiz/types": {
-      "import": "./src/inquiry/quiz/types/index.ts",
-      "require": "./src/inquiry/quiz/types/index.ts",
-      "default": "./src/inquiry/quiz/types/index.ts"
-    },
-    "./inquiry/quiz/types/*": {
-      "import": "./src/inquiry/quiz/types/*",
-      "require": "./src/inquiry/quiz/types/*",
-      "default": "./src/inquiry/quiz/types/*"
+      "types": "./dist/types/forms/toggle/index.d.ts",
+      "svelte": "./dist/src/forms/toggle/index.js",
+      "import": "./dist/src/forms/toggle/index.js",
+      "default": "./dist/src/forms/toggle/index.js"
     },
     "./interactives/accordion": {
-      "import": "./src/interactives/accordion/index.ts",
-      "require": "./src/interactives/accordion/index.ts",
-      "default": "./src/interactives/accordion/index.ts"
-    },
-    "./interactives/accordion/*": {
-      "import": "./src/interactives/accordion/*",
-      "require": "./src/interactives/accordion/*",
-      "default": "./src/interactives/accordion/*"
+      "types": "./dist/types/interactives/accordion/index.d.ts",
+      "svelte": "./dist/src/interactives/accordion/index.js",
+      "import": "./dist/src/interactives/accordion/index.js",
+      "default": "./dist/src/interactives/accordion/index.js"
     },
     "./interactives/buttons/button": {
-      "import": "./src/interactives/buttons/button/index.ts",
-      "require": "./src/interactives/buttons/button/index.ts",
-      "default": "./src/interactives/buttons/button/index.ts"
-    },
-    "./interactives/buttons/button/*": {
-      "import": "./src/interactives/buttons/button/*",
-      "require": "./src/interactives/buttons/button/*",
-      "default": "./src/interactives/buttons/button/*"
+      "types": "./dist/types/interactives/buttons/button/index.d.ts",
+      "svelte": "./dist/src/interactives/buttons/button/index.js",
+      "import": "./dist/src/interactives/buttons/button/index.js",
+      "default": "./dist/src/interactives/buttons/button/index.js"
     },
     "./interactives/buttons/copy": {
-      "import": "./src/interactives/buttons/copy/index.ts",
-      "require": "./src/interactives/buttons/copy/index.ts",
-      "default": "./src/interactives/buttons/copy/index.ts"
-    },
-    "./interactives/buttons/copy-button": {
-      "import": "./src/interactives/buttons/copy-button/index.ts",
-      "require": "./src/interactives/buttons/copy-button/index.ts",
-      "default": "./src/interactives/buttons/copy-button/index.ts"
-    },
-    "./interactives/buttons/copy-button/*": {
-      "import": "./src/interactives/buttons/copy-button/*",
-      "require": "./src/interactives/buttons/copy-button/*",
-      "default": "./src/interactives/buttons/copy-button/*"
-    },
-    "./interactives/buttons/copy/*": {
-      "import": "./src/interactives/buttons/copy/*",
-      "require": "./src/interactives/buttons/copy/*",
-      "default": "./src/interactives/buttons/copy/*"
+      "types": "./dist/types/interactives/buttons/copy/index.d.ts",
+      "svelte": "./dist/src/interactives/buttons/copy/index.js",
+      "import": "./dist/src/interactives/buttons/copy/index.js",
+      "default": "./dist/src/interactives/buttons/copy/index.js"
     },
     "./interactives/command": {
-      "import": "./src/interactives/command/index.ts",
-      "require": "./src/interactives/command/index.ts",
-      "default": "./src/interactives/command/index.ts"
-    },
-    "./interactives/command/*": {
-      "import": "./src/interactives/command/*",
-      "require": "./src/interactives/command/*",
-      "default": "./src/interactives/command/*"
+      "types": "./dist/types/interactives/command/index.d.ts",
+      "svelte": "./dist/src/interactives/command/index.js",
+      "import": "./dist/src/interactives/command/index.js",
+      "default": "./dist/src/interactives/command/index.js"
     },
     "./interactives/dialog": {
-      "import": "./src/interactives/dialog/index.ts",
-      "require": "./src/interactives/dialog/index.ts",
-      "default": "./src/interactives/dialog/index.ts"
-    },
-    "./interactives/dialog/*": {
-      "import": "./src/interactives/dialog/*",
-      "require": "./src/interactives/dialog/*",
-      "default": "./src/interactives/dialog/*"
+      "types": "./dist/types/interactives/dialog/index.d.ts",
+      "svelte": "./dist/src/interactives/dialog/index.js",
+      "import": "./dist/src/interactives/dialog/index.js",
+      "default": "./dist/src/interactives/dialog/index.js"
     },
     "./interactives/popover": {
-      "import": "./src/interactives/popover/index.ts",
-      "require": "./src/interactives/popover/index.ts",
-      "default": "./src/interactives/popover/index.ts"
-    },
-    "./interactives/popover/*": {
-      "import": "./src/interactives/popover/*",
-      "require": "./src/interactives/popover/*",
-      "default": "./src/interactives/popover/*"
+      "types": "./dist/types/interactives/popover/index.d.ts",
+      "svelte": "./dist/src/interactives/popover/index.js",
+      "import": "./dist/src/interactives/popover/index.js",
+      "default": "./dist/src/interactives/popover/index.js"
     },
     "./interactives/quiz": {
-      "import": "./src/interactives/quiz/index.ts",
-      "require": "./src/interactives/quiz/index.ts",
-      "default": "./src/interactives/quiz/index.ts"
-    },
-    "./interactives/quiz/*": {
-      "import": "./src/interactives/quiz/*",
-      "require": "./src/interactives/quiz/*",
-      "default": "./src/interactives/quiz/*"
+      "types": "./dist/types/interactives/quiz/index.d.ts",
+      "svelte": "./dist/src/interactives/quiz/index.js",
+      "import": "./dist/src/interactives/quiz/index.js",
+      "default": "./dist/src/interactives/quiz/index.js"
     },
     "./interactives/quiz/types": {
-      "import": "./src/interactives/quiz/types/index.ts",
-      "require": "./src/interactives/quiz/types/index.ts",
-      "default": "./src/interactives/quiz/types/index.ts"
-    },
-    "./interactives/quiz/types/*": {
-      "import": "./src/interactives/quiz/types/*",
-      "require": "./src/interactives/quiz/types/*",
-      "default": "./src/interactives/quiz/types/*"
+      "types": "./dist/types/interactives/quiz/types/index.d.ts",
+      "svelte": "./dist/src/interactives/quiz/types/index.js",
+      "import": "./dist/src/interactives/quiz/types/index.js",
+      "default": "./dist/src/interactives/quiz/types/index.js"
     },
     "./interactives/share": {
-      "import": "./src/interactives/share/index.ts",
-      "require": "./src/interactives/share/index.ts",
-      "default": "./src/interactives/share/index.ts"
-    },
-    "./interactives/share/*": {
-      "import": "./src/interactives/share/*",
-      "require": "./src/interactives/share/*",
-      "default": "./src/interactives/share/*"
+      "types": "./dist/types/interactives/share/index.d.ts",
+      "svelte": "./dist/src/interactives/share/index.js",
+      "import": "./dist/src/interactives/share/index.js",
+      "default": "./dist/src/interactives/share/index.js"
     },
     "./interactives/stepper": {
-      "import": "./src/interactives/stepper/index.ts",
-      "require": "./src/interactives/stepper/index.ts",
-      "default": "./src/interactives/stepper/index.ts"
-    },
-    "./interactives/stepper/*": {
-      "import": "./src/interactives/stepper/*",
-      "require": "./src/interactives/stepper/*",
-      "default": "./src/interactives/stepper/*"
-    },
-    "./label": {
-      "import": "./src/label/index.ts",
-      "require": "./src/label/index.ts",
-      "default": "./src/label/index.ts"
-    },
-    "./label/*": {
-      "import": "./src/label/*",
-      "require": "./src/label/*",
-      "default": "./src/label/*"
+      "types": "./dist/types/interactives/stepper/index.d.ts",
+      "svelte": "./dist/src/interactives/stepper/index.js",
+      "import": "./dist/src/interactives/stepper/index.js",
+      "default": "./dist/src/interactives/stepper/index.js"
     },
     "./layout/sidebar": {
-      "import": "./src/layout/sidebar/index.ts",
-      "require": "./src/layout/sidebar/index.ts",
-      "default": "./src/layout/sidebar/index.ts"
-    },
-    "./layout/sidebar/*": {
-      "import": "./src/layout/sidebar/*",
-      "require": "./src/layout/sidebar/*",
-      "default": "./src/layout/sidebar/*"
-    },
-    "./lib/attachments": {
-      "import": "./src/lib/attachments/index.ts",
-      "require": "./src/lib/attachments/index.ts",
-      "default": "./src/lib/attachments/index.ts"
-    },
-    "./lib/attachments/*": {
-      "import": "./src/lib/attachments/*",
-      "require": "./src/lib/attachments/*",
-      "default": "./src/lib/attachments/*"
-    },
-    "./lib/attachments/attachments/src/attachments": {
-      "import": "./src/lib/attachments/attachments/src/attachments/index.ts",
-      "require": "./src/lib/attachments/attachments/src/attachments/index.ts",
-      "default": "./src/lib/attachments/attachments/src/attachments/index.ts"
-    },
-    "./lib/attachments/attachments/src/attachments/*": {
-      "import": "./src/lib/attachments/attachments/src/attachments/*",
-      "require": "./src/lib/attachments/attachments/src/attachments/*",
-      "default": "./src/lib/attachments/attachments/src/attachments/*"
-    },
-    "./lib/attachments/attachments/src/attachments/click-outside": {
-      "import": "./src/lib/attachments/attachments/src/attachments/click-outside/index.ts",
-      "require": "./src/lib/attachments/attachments/src/attachments/click-outside/index.ts",
-      "default": "./src/lib/attachments/attachments/src/attachments/click-outside/index.ts"
-    },
-    "./lib/attachments/attachments/src/attachments/click-outside/*": {
-      "import": "./src/lib/attachments/attachments/src/attachments/click-outside/*",
-      "require": "./src/lib/attachments/attachments/src/attachments/click-outside/*",
-      "default": "./src/lib/attachments/attachments/src/attachments/click-outside/*"
-    },
-    "./lib/attachments/attachments/src/attachments/keyboard": {
-      "import": "./src/lib/attachments/attachments/src/attachments/keyboard/index.ts",
-      "require": "./src/lib/attachments/attachments/src/attachments/keyboard/index.ts",
-      "default": "./src/lib/attachments/attachments/src/attachments/keyboard/index.ts"
-    },
-    "./lib/attachments/attachments/src/attachments/keyboard/*": {
-      "import": "./src/lib/attachments/attachments/src/attachments/keyboard/*",
-      "require": "./src/lib/attachments/attachments/src/attachments/keyboard/*",
-      "default": "./src/lib/attachments/attachments/src/attachments/keyboard/*"
-    },
-    "./lib/attachments/attachments/src/attachments/prevent-scroll": {
-      "import": "./src/lib/attachments/attachments/src/attachments/prevent-scroll/index.ts",
-      "require": "./src/lib/attachments/attachments/src/attachments/prevent-scroll/index.ts",
-      "default": "./src/lib/attachments/attachments/src/attachments/prevent-scroll/index.ts"
-    },
-    "./lib/attachments/attachments/src/attachments/prevent-scroll/*": {
-      "import": "./src/lib/attachments/attachments/src/attachments/prevent-scroll/*",
-      "require": "./src/lib/attachments/attachments/src/attachments/prevent-scroll/*",
-      "default": "./src/lib/attachments/attachments/src/attachments/prevent-scroll/*"
-    },
-    "./lib/attachments/keyboard": {
-      "import": "./src/lib/attachments/keyboard/index.ts",
-      "require": "./src/lib/attachments/keyboard/index.ts",
-      "default": "./src/lib/attachments/keyboard/index.ts"
-    },
-    "./lib/attachments/keyboard/*": {
-      "import": "./src/lib/attachments/keyboard/*",
-      "require": "./src/lib/attachments/keyboard/*",
-      "default": "./src/lib/attachments/keyboard/*"
-    },
-    "./lib/attachments/prevent-scroll": {
-      "import": "./src/lib/attachments/prevent-scroll/index.ts",
-      "require": "./src/lib/attachments/prevent-scroll/index.ts",
-      "default": "./src/lib/attachments/prevent-scroll/index.ts"
-    },
-    "./lib/attachments/prevent-scroll/*": {
-      "import": "./src/lib/attachments/prevent-scroll/*",
-      "require": "./src/lib/attachments/prevent-scroll/*",
-      "default": "./src/lib/attachments/prevent-scroll/*"
-    },
-    "./lib/props": {
-      "import": "./src/lib/props/index.ts",
-      "require": "./src/lib/props/index.ts",
-      "default": "./src/lib/props/index.ts"
-    },
-    "./lib/props/*": {
-      "import": "./src/lib/props/*",
-      "require": "./src/lib/props/*",
-      "default": "./src/lib/props/*"
-    },
-    "./lib/utils": {
-      "import": "./src/lib/utils/index.ts",
-      "require": "./src/lib/utils/index.ts",
-      "default": "./src/lib/utils/index.ts"
-    },
-    "./lib/utils/*": {
-      "import": "./src/lib/utils/*",
-      "require": "./src/lib/utils/*",
-      "default": "./src/lib/utils/*"
-    },
-    "./lib/utils/types": {
-      "import": "./src/lib/utils/types/index.ts",
-      "require": "./src/lib/utils/types/index.ts",
-      "default": "./src/lib/utils/types/index.ts"
-    },
-    "./lib/utils/types/*": {
-      "import": "./src/lib/utils/types/*",
-      "require": "./src/lib/utils/types/*",
-      "default": "./src/lib/utils/types/*"
-    },
-    "./link": {
-      "import": "./src/link/index.ts",
-      "require": "./src/link/index.ts",
-      "default": "./src/link/index.ts"
-    },
-    "./link/*": {
-      "import": "./src/link/*",
-      "require": "./src/link/*",
-      "default": "./src/link/*"
-    },
-    "./menubar": {
-      "import": "./src/menubar/index.ts",
-      "require": "./src/menubar/index.ts",
-      "default": "./src/menubar/index.ts"
-    },
-    "./menubar/*": {
-      "import": "./src/menubar/*",
-      "require": "./src/menubar/*",
-      "default": "./src/menubar/*"
+      "types": "./dist/types/layout/sidebar/index.d.ts",
+      "svelte": "./dist/src/layout/sidebar/index.js",
+      "import": "./dist/src/layout/sidebar/index.js",
+      "default": "./dist/src/layout/sidebar/index.js"
     },
     "./navigation/link": {
-      "import": "./src/navigation/link/index.ts",
-      "require": "./src/navigation/link/index.ts",
-      "default": "./src/navigation/link/index.ts"
-    },
-    "./navigation/link/*": {
-      "import": "./src/navigation/link/*",
-      "require": "./src/navigation/link/*",
-      "default": "./src/navigation/link/*"
-    },
-    "./navigation/menu": {
-      "import": "./src/navigation/menu/index.ts",
-      "require": "./src/navigation/menu/index.ts",
-      "default": "./src/navigation/menu/index.ts"
-    },
-    "./navigation/menu/*": {
-      "import": "./src/navigation/menu/*",
-      "require": "./src/navigation/menu/*",
-      "default": "./src/navigation/menu/*"
-    },
-    "./navigation/menubar": {
-      "import": "./src/navigation/menubar/index.ts",
-      "require": "./src/navigation/menubar/index.ts",
-      "default": "./src/navigation/menubar/index.ts"
-    },
-    "./navigation/menubar/*": {
-      "import": "./src/navigation/menubar/*",
-      "require": "./src/navigation/menubar/*",
-      "default": "./src/navigation/menubar/*"
+      "types": "./dist/types/navigation/link/index.d.ts",
+      "svelte": "./dist/src/navigation/link/index.js",
+      "import": "./dist/src/navigation/link/index.js",
+      "default": "./dist/src/navigation/link/index.js"
     },
     "./navigation/menus/bar": {
-      "import": "./src/navigation/menus/bar/index.ts",
-      "require": "./src/navigation/menus/bar/index.ts",
-      "default": "./src/navigation/menus/bar/index.ts"
-    },
-    "./navigation/menus/bar/*": {
-      "import": "./src/navigation/menus/bar/*",
-      "require": "./src/navigation/menus/bar/*",
-      "default": "./src/navigation/menus/bar/*"
+      "types": "./dist/types/navigation/menus/bar/index.d.ts",
+      "svelte": "./dist/src/navigation/menus/bar/index.js",
+      "import": "./dist/src/navigation/menus/bar/index.js",
+      "default": "./dist/src/navigation/menus/bar/index.js"
     },
     "./navigation/menus/menu": {
-      "import": "./src/navigation/menus/menu/index.ts",
-      "require": "./src/navigation/menus/menu/index.ts",
-      "default": "./src/navigation/menus/menu/index.ts"
-    },
-    "./navigation/menus/menu/*": {
-      "import": "./src/navigation/menus/menu/*",
-      "require": "./src/navigation/menus/menu/*",
-      "default": "./src/navigation/menus/menu/*"
+      "types": "./dist/types/navigation/menus/menu/index.d.ts",
+      "svelte": "./dist/src/navigation/menus/menu/index.js",
+      "import": "./dist/src/navigation/menus/menu/index.js",
+      "default": "./dist/src/navigation/menus/menu/index.js"
     },
     "./navigation/tab-nav": {
-      "import": "./src/navigation/tab-nav/index.ts",
-      "require": "./src/navigation/tab-nav/index.ts",
-      "default": "./src/navigation/tab-nav/index.ts"
-    },
-    "./navigation/tab-nav/*": {
-      "import": "./src/navigation/tab-nav/*",
-      "require": "./src/navigation/tab-nav/*",
-      "default": "./src/navigation/tab-nav/*"
+      "types": "./dist/types/navigation/tab-nav/index.d.ts",
+      "svelte": "./dist/src/navigation/tab-nav/index.js",
+      "import": "./dist/src/navigation/tab-nav/index.js",
+      "default": "./dist/src/navigation/tab-nav/index.js"
     },
     "./navigation/toolbar": {
-      "import": "./src/navigation/toolbar/index.ts",
-      "require": "./src/navigation/toolbar/index.ts",
-      "default": "./src/navigation/toolbar/index.ts"
-    },
-    "./navigation/toolbar/*": {
-      "import": "./src/navigation/toolbar/*",
-      "require": "./src/navigation/toolbar/*",
-      "default": "./src/navigation/toolbar/*"
-    },
-    "./password": {
-      "import": "./src/password/index.ts",
-      "require": "./src/password/index.ts",
-      "default": "./src/password/index.ts"
-    },
-    "./password/*": {
-      "import": "./src/password/*",
-      "require": "./src/password/*",
-      "default": "./src/password/*"
+      "types": "./dist/types/navigation/toolbar/index.d.ts",
+      "svelte": "./dist/src/navigation/toolbar/index.js",
+      "import": "./dist/src/navigation/toolbar/index.js",
+      "default": "./dist/src/navigation/toolbar/index.js"
     },
     "./popover": {
-      "import": "./src/display/popover/index.ts",
-      "require": "./src/display/popover/index.ts",
-      "default": "./src/display/popover/index.ts"
-    },
-    "./popover/*": {
-      "import": "./src/display/popover/*",
-      "require": "./src/display/popover/*",
-      "default": "./src/display/popover/*"
-    },
-    "./props": {
-      "import": "./src/props/index.ts",
-      "require": "./src/props/index.ts",
-      "default": "./src/props/index.ts"
-    },
-    "./props/*": {
-      "import": "./src/props/*",
-      "require": "./src/props/*",
-      "default": "./src/props/*"
-    },
-    "./select": {
-      "import": "./src/select/index.ts",
-      "require": "./src/select/index.ts",
-      "default": "./src/select/index.ts"
-    },
-    "./select/*": {
-      "import": "./src/select/*",
-      "require": "./src/select/*",
-      "default": "./src/select/*"
-    },
-    "./separator": {
-      "import": "./src/separator/index.ts",
-      "require": "./src/separator/index.ts",
-      "default": "./src/separator/index.ts"
-    },
-    "./separator/*": {
-      "import": "./src/separator/*",
-      "require": "./src/separator/*",
-      "default": "./src/separator/*"
-    },
-    "./share": {
-      "import": "./src/share/index.ts",
-      "require": "./src/share/index.ts",
-      "default": "./src/share/index.ts"
-    },
-    "./share/*": {
-      "import": "./src/share/*",
-      "require": "./src/share/*",
-      "default": "./src/share/*"
-    },
-    "./sheet": {
-      "import": "./src/sheet/index.ts",
-      "require": "./src/sheet/index.ts",
-      "default": "./src/sheet/index.ts"
-    },
-    "./sheet/*": {
-      "import": "./src/sheet/*",
-      "require": "./src/sheet/*",
-      "default": "./src/sheet/*"
-    },
-    "./sidebar": {
-      "import": "./src/sidebar/index.ts",
-      "require": "./src/sidebar/index.ts",
-      "default": "./src/sidebar/index.ts"
-    },
-    "./sidebar/*": {
-      "import": "./src/sidebar/*",
-      "require": "./src/sidebar/*",
-      "default": "./src/sidebar/*"
-    },
-    "./skeleton": {
-      "import": "./src/skeleton/index.ts",
-      "require": "./src/skeleton/index.ts",
-      "default": "./src/skeleton/index.ts"
-    },
-    "./skeleton/*": {
-      "import": "./src/skeleton/*",
-      "require": "./src/skeleton/*",
-      "default": "./src/skeleton/*"
-    },
-    "./stepper": {
-      "import": "./src/stepper/index.ts",
-      "require": "./src/stepper/index.ts",
-      "default": "./src/stepper/index.ts"
-    },
-    "./stepper/*": {
-      "import": "./src/stepper/*",
-      "require": "./src/stepper/*",
-      "default": "./src/stepper/*"
+      "types": "./dist/types/display/popover/index.d.ts",
+      "svelte": "./dist/src/display/popover/index.js",
+      "import": "./dist/src/display/popover/index.js",
+      "default": "./dist/src/display/popover/index.js"
     },
     "./styles": {
-      "import": "./src/styles/index.ts",
-      "require": "./src/styles/index.ts",
-      "default": "./src/styles/index.ts"
+      "types": "./dist/types/styles/index.d.ts",
+      "svelte": "./dist/src/styles/index.js",
+      "import": "./dist/src/styles/index.js",
+      "default": "./dist/src/styles/index.js"
     },
-    "./styles/*": {
-      "import": "./src/styles/*",
-      "require": "./src/styles/*",
-      "default": "./src/styles/*"
+    "./types": {
+      "types": "./dist/types/types/index.d.ts",
+      "svelte": "./dist/src/types/index.js",
+      "import": "./dist/src/types/index.js",
+      "default": "./dist/src/types/index.js"
     },
-    "./table": {
-      "import": "./src/table/index.ts",
-      "require": "./src/table/index.ts",
-      "default": "./src/table/index.ts"
+    "./utils": {
+      "types": "./dist/types/utils/index.d.ts",
+      "svelte": "./dist/src/utils/index.js",
+      "import": "./dist/src/utils/index.js",
+      "default": "./dist/src/utils/index.js"
     },
-    "./table/*": {
-      "import": "./src/table/*",
-      "require": "./src/table/*",
-      "default": "./src/table/*"
-    },
-    "./tabs": {
-      "import": "./src/tabs/index.ts",
-      "require": "./src/tabs/index.ts",
-      "default": "./src/tabs/index.ts"
-    },
-    "./tabs/*": {
-      "import": "./src/tabs/*",
-      "require": "./src/tabs/*",
-      "default": "./src/tabs/*"
-    },
-    "./tag": {
-      "import": "./src/tag/index.ts",
-      "require": "./src/tag/index.ts",
-      "default": "./src/tag/index.ts"
-    },
-    "./tag/*": {
-      "import": "./src/tag/*",
-      "require": "./src/tag/*",
-      "default": "./src/tag/*"
+    "./utils/props": {
+      "types": "./dist/types/utils/props/index.d.ts",
+      "svelte": "./dist/src/utils/props/index.js",
+      "import": "./dist/src/utils/props/index.js",
+      "default": "./dist/src/utils/props/index.js"
     },
     "./theme": {
       "import": "./theme/index.css",
@@ -1488,121 +573,6 @@
     "./theme/theme.css": {
       "import": "./theme/theme.css",
       "default": "./theme/theme.css"
-    },
-    "./themes": {
-      "import": "./src/themes/index.ts",
-      "require": "./src/themes/index.ts",
-      "default": "./src/themes/index.ts"
-    },
-    "./themes/*": {
-      "import": "./src/themes/*",
-      "require": "./src/themes/*",
-      "default": "./src/themes/*"
-    },
-    "./toggle": {
-      "import": "./src/toggle/index.ts",
-      "require": "./src/toggle/index.ts",
-      "default": "./src/toggle/index.ts"
-    },
-    "./toggle/*": {
-      "import": "./src/toggle/*",
-      "require": "./src/toggle/*",
-      "default": "./src/toggle/*"
-    },
-    "./tooltip": {
-      "import": "./src/tooltip/index.ts",
-      "require": "./src/tooltip/index.ts",
-      "default": "./src/tooltip/index.ts"
-    },
-    "./tooltip/*": {
-      "import": "./src/tooltip/*",
-      "require": "./src/tooltip/*",
-      "default": "./src/tooltip/*"
-    },
-    "./tour": {
-      "import": "./src/tour/index.ts",
-      "require": "./src/tour/index.ts",
-      "default": "./src/tour/index.ts"
-    },
-    "./tour/*": {
-      "import": "./src/tour/*",
-      "require": "./src/tour/*",
-      "default": "./src/tour/*"
-    },
-    "./types": {
-      "import": "./src/types/index.ts",
-      "require": "./src/types/index.ts",
-      "default": "./src/types/index.ts"
-    },
-    "./types/*": {
-      "import": "./src/types/*",
-      "require": "./src/types/*",
-      "default": "./src/types/*"
-    },
-    "./util": {
-      "import": "./src/util/index.ts",
-      "require": "./src/util/index.ts",
-      "default": "./src/util/index.ts"
-    },
-    "./util/*": {
-      "import": "./src/util/*",
-      "require": "./src/util/*",
-      "default": "./src/util/*"
-    },
-    "./utils": {
-      "import": "./src/utils/index.ts",
-      "require": "./src/utils/index.ts",
-      "default": "./src/utils/index.ts"
-    },
-    "./utils/*": {
-      "import": "./src/utils/*",
-      "require": "./src/utils/*",
-      "default": "./src/utils/*"
-    },
-    "./utils/props": {
-      "import": "./src/utils/props/index.ts",
-      "require": "./src/utils/props/index.ts",
-      "default": "./src/utils/props/index.ts"
-    },
-    "./utils/props/*": {
-      "import": "./src/utils/props/*",
-      "require": "./src/utils/props/*",
-      "default": "./src/utils/props/*"
-    },
-    "./utils/types": {
-      "import": "./src/utils/types/index.ts",
-      "require": "./src/utils/types/index.ts",
-      "default": "./src/utils/types/index.ts"
-    },
-    "./utils/types/*": {
-      "import": "./src/utils/types/*",
-      "require": "./src/utils/types/*",
-      "default": "./src/utils/types/*"
     }
-  },
-  "name": "@sv0/components",
-  "peerDependencies": {
-    "typescript": "~5.9.2"
-  },
-  "scripts": {
-    "build": "rm -rf dist && cp -r src dist && cp package.json dist",
-    "release": "npm --no-git-tag-version --workspaces=false version from-git && pnpm build && pnpm publish --no-git-checks --access public",
-    "update": "bin/update-package package.json src",
-    "check": "svelte-check && tsc",
-    "dev": "vite",
-    "format": "prettier --write src",
-    "shadcn:add": "npx shadcn-svelte@latest add --yes --no-deps",
-    "shadcn:add:force": "npx shadcn-svelte@latest add --yes --no-deps --overwrite",
-    "test": "vitest",
-    "test:coverage": "vitest --coverage",
-    "test:ui": "vitest --ui",
-    "demo": "cd demo && pnpm dev"
-  },
-  "type": "module",
-  "version": "0.25.0",
-  "packageManager": "pnpm@12.3.4",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/mateothegreat/sv0-components.git"
   }
 }

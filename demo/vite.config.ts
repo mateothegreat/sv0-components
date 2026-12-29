@@ -1,56 +1,50 @@
+import adapter from "@sveltejs/adapter-node";
 import { sveltekit } from "@sveltejs/kit/vite";
 import tailwindcss from "@tailwindcss/vite";
-import sonda from "sonda/sveltekit";
-import Icons from "unplugin-icons/vite";
-import { defineConfig } from "vite";
+import { statSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { join } from "node:path";
+import { defineConfig, type Plugin } from "vite";
+
+const distSrc = fileURLToPath(new URL("../dist/src", import.meta.url));
+
+const isFile = (p: string) => {
+  try {
+    return statSync(p).isFile();
+  } catch {
+    return false;
+  }
+};
+
+/**
+ * `@sv0/components` exports `./*` -> `dist/src/*` without extension probing,
+ * so `@sv0/components/utils/text` (dist/src/utils/text.js) and
+ * `@sv0/components/content/blog/features` (dist/src/.../index.js) don't resolve.
+ * Resolve them here instead of changing dist (dist is built/deployed separately).
+ */
+function sv0ExtensionlessSubpaths(): Plugin {
+  return {
+    name: "sv0-extensionless-subpaths",
+    enforce: "pre",
+    resolveId(id) {
+      const match = id.match(/^@sv0\/components\/(.+)$/);
+      if (!match) return null;
+      const base = join(distSrc, match[1]);
+      for (const candidate of [base, `${base}.js`, join(base, "index.js")]) {
+        if (isFile(candidate)) return candidate;
+      }
+      return null;
+    }
+  };
+}
 
 export default defineConfig({
   plugins: [
+    sv0ExtensionlessSubpaths(),
     tailwindcss(),
-    sveltekit(),
-    Icons({ compiler: "svelte" }),
-    sonda({
-      open: true,
-      gzip: true,
-      brotli: true,
-      deep: true,
-      sources: true
+    await sveltekit({
+      adapter: adapter(),
+      prerender: { handleHttpError: "warn" }
     })
-  ],
-  resolve: {
-    noExternal: ["@sv0/stylesets", "@sv0/components"]
-    // alias: {
-    //   // "@sv0/components": path.resolve(__dirname, "src/components")
-    //   "@sv0/components": "/Users/matthewdavis/workspace/sv0/packages/components/src"
-    // }
-  },
-  build: {
-    sourcemap: true,
-    // In prod, let Rollup do full tree-shaking
-    rollupOptions: {
-      output: {
-        manualChunks: {
-          // Optional: split the big library into its own chunk
-          "vendor-biglib": ["@sv0/components"]
-        }
-      }
-    }
-  },
-  server: {
-    port: 5174,
-    host: true,
-    fs: {
-      strict: false
-    }
-  },
-  optimizeDeps: {
-    // Include your library for pre-bundling in dev
-    include: ["@sv0/stylesets"],
-    // Exclude if you want Vite to always process the source
-    exclude: ["@sv0/components"]
-  },
-  ssr: {
-    // Ensure the library is processed during SSR
-    noExternal: ["@sv0/stylesets", "@sv0/components"]
-  }
+  ]
 });

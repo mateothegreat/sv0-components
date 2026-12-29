@@ -44,7 +44,6 @@ already available to minimize the amount of new code to create.
 |           | Dates        | Calendar          | [@../src/calendar/](../src/calendar/)                                          |
 | Available | Display      | Card              | [@../src/card/](../src/display/card)                                           |
 |           | Display      | Carousel          | [@../src/carousel/](../src/carousel/)                                          |
-| Available | Display      | Chart             | [@../src/chart/](../src/display/chart)                                         |
 | Available | Forms        | Checkbox          | [@../src/checkbox/](../src/forms/checkbox)                                     |
 | Available | Display      | Collapsible       | [@../src/collapsible/](../src/display/collapsible)                             |
 |           | Forms        | Combobox          | [@../src/combobox/](../src/combobox/)                                          |

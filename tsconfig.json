@@ -17,7 +17,7 @@
     "lib": ["ES2022", "DOM"],
 
     // Emit options
-    "verbatimModuleSyntax": false,
+    "verbatimModuleSyntax": true,
     "sourceMap": false,
     "noEmit": true,
 
@@ -28,17 +28,16 @@
     // Interop options
     "esModuleInterop": true,
     "skipLibCheck": false,
-    "allowImportingTsExtensions": false,
+    "allowImportingTsExtensions": true,
     "resolveJsonModule": true,
 
     // Path mapping
-    "baseUrl": ".",
     "paths": {
-      "@sv0/components/*": ["./src/*"],
-      "$src": ["./src"],
-      "$components": ["./src"],
-      "$hooks": ["src/attachments"],
-      "$lib": ["./src"],
+      "@sv0/components/*": ["./src/lib/*"],
+      "$src": ["./src/lib"],
+      "$components": ["./src/lib"],
+      "$hooks": ["./src/lib/attachments"],
+      "$lib": ["./src/lib"],
       "$utils": ["./src/lib/utils"],
       "$types/*": ["./src/lib/utils/types/*"]
     }

@@ -55,11 +55,6 @@ export const nav: RouteGroup = {
       path: "card",
       component: CardDemo
     },
-    // {
-    //   label: "Chart",
-    //   path: "chart",
-    //   component: ChartDemo
-    // },
     {
       label: "Collapsible",
       path: "collapsible",
