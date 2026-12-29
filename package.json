@@ -24,7 +24,7 @@
     "url": "https://github.com/mateothegreat/sv0-components.git"
   },
   "dependencies": {
-    "@sv0/stylesets": "^0.2.0",
+    "@sv0/stylesets": "0.10.0",
     "@sveltejs/adapter-node": "^6.0.8",
     "@sveltejs/adapter-static": "^4.0.2",
     "@sveltejs/kit": "^3.7.0",
@@ -38,7 +38,6 @@
     "@fontsource/rock-salt": "^6.0.0",
     "@iconify/svelte": "^5.2.5",
     "@internationalized/date": "^3.12.4",
-    "@sv0/stylesets": "^0.2.0",
     "@sveltejs/package": "^4.0.1",
     "@sveltejs/vite-plugin-svelte": "^7.4.0",
     "@tailwindcss/vite": "^4.3.5",
