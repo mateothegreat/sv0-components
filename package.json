@@ -1,5 +1,5 @@
 {
-  "version": "0.52.0",
+  "version": "0.53.0",
   "name": "@sv0/components",
   "peerDependencies": {
     "typescript": "~5.9.2"
