@@ -4,9 +4,12 @@
   import { createStyleSet, type VariantProps } from "@sv0/stylesets";
 
   const {
+    variant,
     ...rest
   }: {
     href?: string;
+    /** Alias of `intent`. When both are set, `intent` wins. */
+    variant?: VariantProps<typeof styleSet>["intent"];
     intent?: VariantProps<typeof styleSet>["intent"];
     size?: VariantProps<typeof styleSet>["size"];
   } & WithChildren &
@@ -69,7 +72,7 @@
   const style = $derived(
     styleSet(
       {
-        intent: built.intent,
+        intent: built.intent ?? variant,
         size: built.size
       },
       built.class

@@ -59,7 +59,7 @@
  * @description Tells tailwind compiler to take in to account the files within this
  * path and to keep their references to tailwind classes and utilities when tree-shaking.
  */
-@source "../src/**/*.{ts,svelte}";
+@source "../src/lib/**/*.{js,svelte}";
 
 /**
  * @custom-variant dark

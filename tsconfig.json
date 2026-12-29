@@ -42,6 +42,6 @@
       "$types/*": ["./src/lib/utils/types/*"]
     }
   },
-  "include": ["./src", "demo/popover.test.ts"],
+  "include": ["./src", "../../demo/popover.test.ts"],
   "exclude": ["**/tmp"]
 }
