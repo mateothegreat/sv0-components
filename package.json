@@ -1,5 +1,5 @@
 {
-  "version": "0.43.3",
+  "version": "0.43.4",
   "name": "@sv0/components",
   "peerDependencies": {
     "typescript": "~5.9.2"
@@ -101,8 +101,6 @@
   "files": [
     "dist",
     "theme",
-    "!dist/**/demo.svelte",
-    "!dist/**/demo.d.svelte.ts",
     "!dist/**/*.test.*",
     "!dist/**/*.spec.*"
   ],
