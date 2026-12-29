@@ -17,7 +17,7 @@
     "lint:fix": "eslint . --fix"
   },
   "type": "module",
-  "version": "0.43.0",
+  "version": "0.43.1",
   "packageManager": "pnpm@12.31.0",
   "repository": {
     "type": "git",
@@ -83,6 +83,7 @@
     "vitest-browser-svelte": "^3.1.0"
   },
   "files": [
+    "dist",
     "theme"
   ],
   "exports": {
