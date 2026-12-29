@@ -240,6 +240,9 @@ importers:
       '@internationalized/date':
         specifier: ^3.12.4
         version: 3.12.4
+      '@sv0/packaging':
+        specifier: ^0.0.0
+        version: 0.0.0
       '@sveltejs/adapter-node':
         specifier: ^6.0.8
         version: 6.0.8(@sveltejs/kit@3.7.0(@sveltejs/vite-plugin-svelte@7.4.0(svelte@5.63.0(@typescript-eslint/types@8.79.0))(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)))(svelte@5.63.0(@typescript-eslint/types@8.79.0))(typescript@5.9.3)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)))(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16))
@@ -997,6 +1000,10 @@ packages:
 
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
+
+  '@sv0/packaging@0.0.0':
+    resolution: {integrity: sha512-YmV4ozt8f7KDYPC8GW0O747pERDZYUA6cRvGv1y304SUXKytW33xZZ4+0A7xeQBT0yVrd3w99LORmm8inNuRYw==}
+    hasBin: true
 
   '@sv0/stylesets@0.10.0':
     resolution: {integrity: sha512-NNadsD/ZA3I2F6RnUo1cghJ2LoxwnF9MkCz7FU0fHQZUXv/S5kwLK3iugQPJIs65A1MfBipSRlWMQS/wXahXzQ==}
@@ -4162,6 +4169,8 @@ snapshots:
   '@sindresorhus/merge-streams@4.0.0': {}
 
   '@standard-schema/spec@1.1.0': {}
+
+  '@sv0/packaging@0.0.0': {}
 
   '@sv0/stylesets@0.10.0(jiti@2.7.0)(supports-color@7.2.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16))(vitest@5.1.2)':
     dependencies:
