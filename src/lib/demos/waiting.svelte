@@ -1,7 +1,7 @@
 <script lang="ts">
   import { usePropsBuilder } from "@sv0/components/utils/props";
   import type { Component } from "svelte";
-  import Loader from "~icons/lucide/loader";
+  import Loader from "../icons/lucide/loader.svelte";
 
   let {
     ...rest

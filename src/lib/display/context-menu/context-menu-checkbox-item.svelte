@@ -2,7 +2,7 @@
   import { cn, type WithoutChildrenOrChild } from "@sv0/components/utils/shadcn";
   import { ContextMenu as ContextMenuPrimitive } from "bits-ui";
   import type { Snippet } from "svelte";
-  import CheckIcon from "~icons/lucide/check";
+  import CheckIcon from "../../icons/lucide/check.svelte";
 
   let {
     ref = $bindable(null),

@@ -3,9 +3,9 @@
   import { Select } from "@sv0/components/forms/select";
   import { Button } from "@sv0/components/interactives/buttons/button";
   import type { Component } from "svelte";
-  import Apple from "~icons/lucide/apple";
-  import Banana from "~icons/lucide/banana";
-  import Cherry from "~icons/lucide/cherry";
+  import Apple from "../../icons/lucide/apple.svelte";
+  import Banana from "../../icons/lucide/banana.svelte";
+  import Cherry from "../../icons/lucide/cherry.svelte";
   import ImperativeDemo from "./api/demo.svelte";
 
   type Item = {

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import CheckIcon from "~icons/lucide/check";
-  import MinusIcon from "~icons/lucide/minus";
+  import CheckIcon from "../../icons/lucide/check.svelte";
+  import MinusIcon from "../../icons/lucide/minus.svelte";
   import { cn, type WithoutChildrenOrChild } from "@sv0/components/utils/shadcn";
   import { DropdownMenu as DropdownMenuPrimitive } from "bits-ui";
   import type { Snippet } from "svelte";

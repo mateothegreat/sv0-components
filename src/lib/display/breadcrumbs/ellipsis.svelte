@@ -1,5 +1,5 @@
 <script lang="ts">
-  import EllipsisIcon from "~icons/lucide/ellipsis";
+  import EllipsisIcon from "../../icons/lucide/ellipsis.svelte";
   import { cn, type WithElementRef, type WithoutChildren } from "@sv0/components/utils/shadcn";
   import type { HTMLAttributes } from "svelte/elements";
 

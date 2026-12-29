@@ -1,6 +1,6 @@
 <script lang="ts">
-  import CheckIcon from "~icons/lucide/check";
-import X from "~icons/lucide/x";
+  import CheckIcon from "../../icons/lucide/check.svelte";
+import X from "../../icons/lucide/x.svelte";
   import {
     Question,
     QuestionState,

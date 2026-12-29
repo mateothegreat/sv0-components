@@ -1,6 +1,6 @@
 <script lang="ts">
-  import ChevronDown from "~icons/lucide/chevron-down";
-import ChevronUp from "~icons/lucide/chevron-up";
+  import ChevronDown from "../../icons/lucide/chevron-down.svelte";
+import ChevronUp from "../../icons/lucide/chevron-up.svelte";
   import { Demo } from "@sv0/components/demos";
   import { Collapsible } from "./index.js";
 

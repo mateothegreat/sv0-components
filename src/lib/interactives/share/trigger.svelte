@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Share2 from "~icons/lucide/share2";
+  import Share2 from "../../icons/lucide/share2.svelte";
   import { Dialog } from "@sv0/components/interactives/dialog";
   import type { Snippet } from "svelte";
   import type { ShareTriggerProps } from "./types";

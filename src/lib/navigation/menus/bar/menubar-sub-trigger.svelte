@@ -1,5 +1,5 @@
 <script lang="ts">
-  import ChevronRightIcon from "~icons/lucide/chevron-right";
+  import ChevronRightIcon from "../../../icons/lucide/chevron-right.svelte";
   import { cn, type WithoutChild } from "@sv0/components/utils/shadcn";
   import { Menubar as MenubarPrimitive } from "bits-ui";
 

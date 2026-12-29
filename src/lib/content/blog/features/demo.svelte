@@ -1,5 +1,5 @@
 <script lang="ts">
-  import CirclePlus from "~icons/lucide/circle-plus";
+  import CirclePlus from "../../../icons/lucide/circle-plus.svelte";
   import { Feature, type FeatureItem } from "@sv0/components/content/blog/features";
   import Features from "./features.svelte";
   import type { Feature as BlogFeature } from "@sv0/components/content/blog/types";

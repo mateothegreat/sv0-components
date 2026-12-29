@@ -1,5 +1,5 @@
 <script lang="ts">
-  import CircleIcon from "~icons/lucide/circle";
+  import CircleIcon from "../../icons/lucide/circle.svelte";
   import { cn, type WithoutChild } from "@sv0/components/utils/shadcn";
   import { DropdownMenu as DropdownMenuPrimitive } from "bits-ui";
 

@@ -1,13 +1,20 @@
 {
+  "version": "0.43.2",
   "name": "@sv0/components",
   "peerDependencies": {
     "typescript": "~5.9.2"
+  },
+  "peerDependenciesMeta": {
+    "typescript": {
+      "optional": true
+    }
   },
   "scripts": {
     "check": "svelte-check --tsconfig ./tsconfig.json",
     "build": "rm -rf dist && svelte-package && cp package.json dist",
     "dev": "cd demo && npm run dev",
     "package": "rm -rf dist && svelte-package",
+    "icons": "node scripts/generate-icons.mjs",
     "release": "npm run build && npm run package && npm publish --access public --provenance",
     "format": "npx prettier -w .",
     "test": "vitest run",
@@ -17,7 +24,6 @@
     "lint:fix": "eslint . --fix"
   },
   "type": "module",
-  "version": "0.43.1",
   "packageManager": "pnpm@12.31.0",
   "repository": {
     "type": "git",
@@ -28,14 +34,14 @@
     "@sveltejs/adapter-node": "^6.0.8",
     "@sveltejs/adapter-static": "^4.0.2",
     "@sveltejs/kit": "^3.7.0",
-    "svelte": "^5.63.0",
-    "unplugin-icons": "^23.0.1"
+    "svelte": "^5.63.0"
   },
   "svelte": "./dist/src/index.js",
   "devDependencies": {
     "@faker-js/faker": "^10.6.0",
     "@floating-ui/dom": "^1.8.1",
     "@fontsource/rock-salt": "^6.0.0",
+    "@iconify-json/lucide": "^1.2.169",
     "@iconify/svelte": "^5.2.5",
     "@internationalized/date": "^3.12.4",
     "@sveltejs/package": "^4.0.1",

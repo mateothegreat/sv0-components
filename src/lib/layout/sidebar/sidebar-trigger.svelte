@@ -4,7 +4,7 @@
   import { type WithOptionalClass } from "@sv0/components/utils/props";
   import { cn } from "@sv0/components/utils/shadcn";
   import type { ComponentProps } from "svelte";
-  import PanelLeftIcon from "~icons/lucide/panel-left";
+  import PanelLeftIcon from "../../icons/lucide/panel-left.svelte";
   let {
     ref = $bindable(null),
     class: className,

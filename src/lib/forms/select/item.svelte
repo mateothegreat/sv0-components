@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Check from "~icons/lucide/check";
+  import Check from "../../icons/lucide/check.svelte";
   import { usePropsBuilder } from "@sv0/components/utils/props";
   import { onMount } from "svelte";
   import { twMerge } from "tailwind-merge";

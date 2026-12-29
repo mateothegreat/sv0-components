@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Calendar1 from "~icons/lucide/calendar1";
-import Eye from "~icons/lucide/eye";
+  import Calendar1 from "../../../icons/lucide/calendar1.svelte";
+import Eye from "../../../icons/lucide/eye.svelte";
   import type { TagLineProps } from "@sv0/components/content/blog/post/types";
   import { formatDate } from "@sv0/components/utils/dates";
   import { cn } from "@sv0/components/utils/shadcn";

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import XIcon from "~icons/lucide/x";
+  import XIcon from "../../icons/lucide/x.svelte";
   import { Dialog } from ".";
 </script>
 

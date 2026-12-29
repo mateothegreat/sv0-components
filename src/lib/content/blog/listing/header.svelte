@@ -1,5 +1,5 @@
 <script lang="ts">
-  import ArrowRight from "~icons/lucide/arrow-right";
+  import ArrowRight from "../../../icons/lucide/arrow-right.svelte";
   import { Button } from "@sv0/components/interactives/buttons/button";
   import { usePropsBuilder, type WithOptionalChildren } from "@sv0/components/utils/props";
   import type { Snippet } from "svelte";

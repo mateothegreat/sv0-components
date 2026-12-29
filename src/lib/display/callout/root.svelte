@@ -1,11 +1,11 @@
 <script lang="ts">
-  import CircleCheck from "~icons/lucide/circle-check";
-import CircleX from "~icons/lucide/circle-x";
-import FileText from "~icons/lucide/file-text";
-import Info from "~icons/lucide/info";
-import Lightbulb from "~icons/lucide/lightbulb";
-import TriangleAlert from "~icons/lucide/triangle-alert";
-import X from "~icons/lucide/x";
+  import CircleCheck from "../../icons/lucide/circle-check.svelte";
+import CircleX from "../../icons/lucide/circle-x.svelte";
+import FileText from "../../icons/lucide/file-text.svelte";
+import Info from "../../icons/lucide/info.svelte";
+import Lightbulb from "../../icons/lucide/lightbulb.svelte";
+import TriangleAlert from "../../icons/lucide/triangle-alert.svelte";
+import X from "../../icons/lucide/x.svelte";
   import {
     usePropsBuilder,
     type WithChildren,

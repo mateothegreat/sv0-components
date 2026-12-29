@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Plus from "~icons/lucide/plus";
+  import Plus from "../../../icons/lucide/plus.svelte";
   import { Demo } from "@sv0/components/demos";
   import { Button } from ".";
 </script>

@@ -1,7 +1,7 @@
 <script lang="ts" generics="T">
   import { usePropsBuilder } from "@sv0/components/utils/props";
   import { onMount } from "svelte";
-  import ChevronDown from "~icons/lucide/chevron-down";
+  import ChevronDown from "../../icons/lucide/chevron-down.svelte";
   import { useSelect } from "./state.svelte";
   import { trigger } from "./styleset";
   import type { SelectTriggerProps } from "./types";

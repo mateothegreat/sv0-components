@@ -1,6 +1,6 @@
 <script lang="ts">
-  import CircleCheck from "~icons/lucide/circle-check";
-import CircleX from "~icons/lucide/circle-x";
+  import CircleCheck from "../../icons/lucide/circle-check.svelte";
+import CircleX from "../../icons/lucide/circle-x.svelte";
   import { Card } from "@sv0/components/display/card";
   import { Button } from "@sv0/components/interactives/buttons/button";
   import { Config } from "@sv0/components/interactives/quiz/types";

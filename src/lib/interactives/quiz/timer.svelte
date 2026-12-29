@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Clock from "~icons/lucide/clock";
+  import Clock from "../../icons/lucide/clock.svelte";
   import { cn } from "@sv0/components/utils/shadcn";
 
   let {

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import ChevronDownIcon from "~icons/lucide/chevron-down";
+  import ChevronDownIcon from "../../icons/lucide/chevron-down.svelte";
   import { cn, type WithoutChild } from "@sv0/components/utils/shadcn";
   import { Accordion as AccordionPrimitive } from "bits-ui";
 

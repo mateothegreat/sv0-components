@@ -1,7 +1,7 @@
 <script lang="ts">
-  import CheckIcon from "~icons/lucide/check";
-import CopyIcon from "~icons/lucide/copy";
-import XIcon from "~icons/lucide/x";
+  import CheckIcon from "../../../icons/lucide/check.svelte";
+import CopyIcon from "../../../icons/lucide/copy.svelte";
+import XIcon from "../../../icons/lucide/x.svelte";
   import { UseClipboard } from "@sv0/components/attachments/clipboard.svelte";
   import { usePropsBuilder } from "@sv0/components/utils/props";
   import { fade } from "svelte/transition";

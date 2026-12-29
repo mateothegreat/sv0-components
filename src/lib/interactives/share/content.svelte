@@ -1,7 +1,7 @@
 <script lang="ts">
-  import Eye from "~icons/lucide/eye";
-import EyeOff from "~icons/lucide/eye-off";
-import Link from "~icons/lucide/link";
+  import Eye from "../../icons/lucide/eye.svelte";
+import EyeOff from "../../icons/lucide/eye-off.svelte";
+import Link from "../../icons/lucide/link.svelte";
   import { Password } from "@sv0/components/forms/password";
   import type { Share } from "./types";
   import { ShareVisibility } from "./types";

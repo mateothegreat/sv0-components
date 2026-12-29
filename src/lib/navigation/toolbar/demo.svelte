@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Demo } from "@sv0/components/demos";
-  import Sparkles from "~icons/lucide/sparkles";
+  import Sparkles from "../../icons/lucide/sparkles.svelte";
   import { Toolbar } from "./index.js";
 
   // Demo state

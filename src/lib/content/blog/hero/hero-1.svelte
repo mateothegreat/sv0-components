@@ -1,5 +1,5 @@
 <script lang="ts">
-  import ArrowRight from "~icons/lucide/arrow-right";
+  import ArrowRight from "../../../icons/lucide/arrow-right.svelte";
   import { Avatar } from "@sv0/components/display/avatar";
   import { Button } from "@sv0/components/interactives/buttons/button";
   import type { Hero1Props } from "./types";
