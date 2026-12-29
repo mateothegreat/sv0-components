@@ -85,6 +85,7 @@
     "prettier-plugin-svelte": "^4.2.0",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "runed": "^0.38.0",
+    "shiki": "^4.8.2",
     "svelte-check": "^4.8.2",
     "svelte-package": "^0.1.0",
     "svelte-toolbelt": "^0.13.0",

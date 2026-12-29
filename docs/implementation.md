@@ -2,9 +2,20 @@
 
 For all components, you are required to follow the following instructions.
 
-If you cannot for any reason follow these instructions precisely, you must
-notify the user of the reason and propose an alternative solution before
-proceeding.
+If you cannot for any reason follow these instructions precisely, you must notify the user of the reason and propose an alternative solution before proceeding.
+
+## Types
+
+Create a file in the same directory as the component with the name `types.ts` and export a type that is a `VariantProps` of the `StyleSet` you created in the previous step.
+
+`src/lib/components/interactives/buttons/button/types.ts`:
+
+```ts
+import type { VariantProps } from "@sv0/stylesets";
+import type { styleSet } from "./styleset";
+
+export type ButtonStyles = VariantProps<typeof styleSet>;
+```
 
 ## Component Props
 
@@ -38,13 +49,13 @@ proceeding.
 
 ### StyleSet
 
-All styling is done using the `@sv0/stylesets` library to allow for dynamic
-styling of components using themes and variants.
+All styling is done using the `@sv0/stylesets` library to allow for dynamic styling of components using themes and variants.
 
 ### Creating a StyleSet
 
-Create a file in the same directory as the component with the name `styleset.ts`
-and create a `createStyleSet` instance with the following structure:
+Create a file in the same directory as the component with the name `styleset.ts` and create a `createStyleSet` instance with the following structure:
+
+`src/lib/components/interactives/buttons/button/styleset.ts`:
 
 ```ts
 import { createStyleSet } from "@sv0/stylesets";
@@ -159,9 +170,9 @@ export const styleSet = createStyleSet({
 
 ### Using a StyleSet
 
-The StyleSet can now be used in components and you can build it by calling the
-`styleSet` function to compile the styles into a single string of tailwind
-classes with the following structure:
+The StyleSet can now be used in components and you can build it by calling the `styleSet` function to compile the styles into a single string of tailwind classes with the following structure:
+
+`src/lib/components/interactives/buttons/button/root.svelte`:
 
 ```ts
 <script lang="ts">
@@ -198,17 +209,4 @@ classes with the following structure:
     {@render built.children()}
   {/if}
 </div>
-```
-
-### Types
-
-Create a file in the same directory as the component with the name `types.ts`
-and export a type that is a `VariantProps` of the `StyleSet` you created in the
-previous step.
-
-```ts
-import type { VariantProps } from "@sv0/stylesets";
-import type { styleSet } from "./styleset";
-
-export type ButtonStyles = VariantProps<typeof styleSet>;
 ```
