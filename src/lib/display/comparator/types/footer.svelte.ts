@@ -16,7 +16,7 @@ export class Footer {
     this.sticky = v.sticky ?? false;
     this.value = v.value;
     this.renderer = v.renderer;
-    this.rows = $state(v.rows?.map((r) => new Row(r)) ?? []);
+    this.rows = v.rows?.map((r) => new Row(r)) ?? [];
     this.onclick = v.onclick;
   }
 }

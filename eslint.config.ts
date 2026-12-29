@@ -1,4 +1,3 @@
-import js from "@eslint/js";
 import eslintPluginBetterTailwindcss from "eslint-plugin-better-tailwindcss";
 import { default as svelte } from "eslint-plugin-svelte";
 import { defineConfig } from "eslint/config";
@@ -8,7 +7,6 @@ import ts from "typescript-eslint";
 export default defineConfig(
   // Build output, deps and demo app are not linted.
   { ignores: ["dist", "node_modules", ".svelte-kit", "demo", "coverage"] },
-  js.configs.recommended,
   ts.configs.recommended,
   svelte.configs.recommended,
   eslintPluginBetterTailwindcss.configs.recommended,

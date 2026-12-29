@@ -4,6 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
+import Icons from "unplugin-icons/vite";
 import { defineConfig, type Plugin } from "vite";
 
 const distSrc = fileURLToPath(new URL("../dist/src", import.meta.url));
@@ -39,8 +40,14 @@ function sv0ExtensionlessSubpaths(): Plugin {
 }
 
 export default defineConfig({
+  resolve: {
+    alias: {
+      $components: fileURLToPath(new URL("./src/components", import.meta.url))
+    }
+  },
   plugins: [
     sv0ExtensionlessSubpaths(),
+    Icons({ compiler: "svelte" }),
     tailwindcss(),
     await sveltekit({
       adapter: adapter(),
