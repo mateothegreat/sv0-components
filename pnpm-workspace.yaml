@@ -1,12 +1,22 @@
-# pnpm v12+ reads dep-graph settings from `pnpm-workspace.yaml` only. The
-# `packages:` field is omitted because this repo is a single package, not a
-# workspace — but this file is still the settings home. See https://pnpm.io/settings.
-
 allowBuilds:
-  "@parcel/watcher": true
-  "@tailwindcss/oxide": true
-  edgedriver: true
   esbuild: true
-  geckodriver: true
-  protobufjs: true
   svelte-preprocess: true
+  "@parcel/watcher": true
+  "@swc/core": true
+  edgedriver: false
+  geckodriver: false
+
+minimumReleaseAgeExclude:
+  - "@sv0/stylesets@0.10.0"
+  - "@typescript-eslint/eslint-plugin@8.79.0"
+  - "@typescript-eslint/parser@8.79.0"
+  - "@typescript-eslint/project-service@8.79.0"
+  - "@typescript-eslint/scope-manager@8.79.0"
+  - "@typescript-eslint/tsconfig-utils@8.79.0"
+  - "@typescript-eslint/type-utils@8.79.0"
+  - "@typescript-eslint/types@8.79.0"
+  - "@typescript-eslint/typescript-estree@8.79.0"
+  - "@typescript-eslint/utils@8.79.0"
+  - "@typescript-eslint/visitor-keys@8.79.0"
+  - tailwind-variants@4.2.2
+  - typescript-eslint@8.79.0
