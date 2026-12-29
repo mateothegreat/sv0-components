@@ -34,10 +34,6 @@ const updated = updateExports(
     "./theme/theme.css": {
       [Exportable.IMPORT]: "./theme/theme.css",
       [Exportable.DEFAULT]: "./theme/theme.css"
-    },
-    "./theme/tailwind.config.js": {
-      [Exportable.IMPORT]: "./theme/tailwind.config.js",
-      [Exportable.DEFAULT]: "./theme/tailwind.config.js"
     }
   }
 );
