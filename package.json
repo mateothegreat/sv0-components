@@ -17,7 +17,7 @@
     "lint:fix": "eslint . --fix"
   },
   "type": "module",
-  "version": "0.25.0",
+  "version": "0.40.0",
   "packageManager": "pnpm@12.31.0",
   "repository": {
     "type": "git",
