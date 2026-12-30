@@ -185,6 +185,10 @@ export interface PopoverAttachmentOptions {
  */
 export function popover(node: HTMLElement, options: PopoverAttachmentOptions) {
   let cleanup: (() => void) | undefined;
+  // Each update gets a generation number. Results from an older update are dropped, and
+  // `destroy` bumps the generation so nothing started before it can attach again.
+  let generation = 0;
+  let destroyed = false;
 
   /**
    * Converts the simplified side/align format to Floating UI's placement format.
@@ -206,10 +210,12 @@ export function popover(node: HTMLElement, options: PopoverAttachmentOptions) {
    * handles all positioning calculations and applies the results to the node.
    */
   const updatePosition = async () => {
-    if (cleanup) {
-      cleanup();
-      cleanup = undefined;
-    }
+    if (destroyed) return;
+    const current = ++generation;
+    const isStale = () => destroyed || current !== generation;
+
+    cleanup?.();
+    cleanup = undefined;
 
     const {
       reference,
@@ -261,6 +267,7 @@ export function popover(node: HTMLElement, options: PopoverAttachmentOptions) {
           strategy,
           middleware
         });
+        if (isStale()) return;
 
         const { x, y, placement: finalPlacement, middlewareData } = result;
 
@@ -318,7 +325,8 @@ export function popover(node: HTMLElement, options: PopoverAttachmentOptions) {
     // Perform initial positioning
     await performPositioning();
 
-    // Set up auto-update for ongoing positioning
+    // Set up auto-update for ongoing positioning, unless a newer update or destroy superseded this one
+    if (isStale()) return;
     cleanup = autoUpdate(reference, node, performPositioning);
   };
 
@@ -333,6 +341,7 @@ export function popover(node: HTMLElement, options: PopoverAttachmentOptions) {
      * @param newOptions The updated configuration options.
      */
     update(newOptions: PopoverAttachmentOptions) {
+      if (destroyed) return;
       options = newOptions;
       updatePosition();
     },
@@ -342,6 +351,8 @@ export function popover(node: HTMLElement, options: PopoverAttachmentOptions) {
      * should be called when the popover is no longer needed to prevent memory leaks.
      */
     destroy() {
+      destroyed = true;
+      generation += 1;
       cleanup?.();
       cleanup = undefined;
     }

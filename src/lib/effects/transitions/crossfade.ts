@@ -1,3 +1,5 @@
 import { crossfade } from "./transitions";
 
-export const [outro, intro] = crossfade({});
+const [outroFn, introFn] = crossfade({});
+export const outro = outroFn!;
+export const intro = introFn!;

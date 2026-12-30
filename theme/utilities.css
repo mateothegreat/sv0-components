@@ -110,6 +110,13 @@
 }
 
 @layer base {
+  /* Borders default to the theme border colour, not currentColor (white text in dark mode). */
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border);
+  }
+
   .custom-base {
     margin: 123px;
   }

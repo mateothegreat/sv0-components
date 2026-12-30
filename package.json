@@ -30,6 +30,12 @@
     "url": "https://github.com/mateothegreat/sv0-components.git"
   },
   "dependencies": {
+    "@cartamd/plugin-anchor": "^2.2.0",
+    "@cartamd/plugin-attachment": "^4.2.0",
+    "@cartamd/plugin-code": "^4.2.0",
+    "@cartamd/plugin-component": "^1.1.2",
+    "@cartamd/plugin-emoji": "^4.3.0",
+    "@cartamd/plugin-slash": "^4.2.0",
     "@floating-ui/dom": "^1.8.1",
     "@iconify/svelte": "^5.2.5",
     "@sv0/stylesets": "0.10.0",
@@ -38,7 +44,11 @@
     "@tanstack/table-core": "^9.3.8",
     "arktype": "^3.0.11",
     "bits-ui": "^2.24.4",
+    "carta-md": "^4.11.6",
     "clsx": "^2.1.1",
+    "isomorphic-dompurify": "^4.11.0",
+    "lowlight": "^3.3.0",
+    "mermaid": "^13.0.0",
     "svelte": "^5.63.0",
     "tailwind-merge": "^3.7.3",
     "tailwind-variants": "^4.2.2",
@@ -62,10 +72,32 @@
     "@tanstack/table-core": "^9.3.8",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/svelte": "^5.4.2",
+    "@tiptap/core": "^3.35.3",
+    "@tiptap/extension-bubble-menu": "^3.35.3",
+    "@tiptap/extension-code-block-lowlight": "^3.35.3",
+    "@tiptap/extension-drag-handle": "^3.35.3",
+    "@tiptap/extension-highlight": "^3.35.3",
+    "@tiptap/extension-image": "^3.35.3",
+    "@tiptap/extension-list": "^3.35.3",
+    "@tiptap/extension-mathematics": "^3.35.3",
+    "@tiptap/extension-subscript": "^3.35.3",
+    "@tiptap/extension-superscript": "^3.35.3",
+    "@tiptap/extension-table": "^3.35.3",
+    "@tiptap/extension-table-of-contents": "^3.35.3",
+    "@tiptap/extension-text-align": "^3.35.3",
+    "@tiptap/extension-text-style": "^3.35.3",
+    "@tiptap/extension-typography": "^3.35.3",
+    "@tiptap/extension-unique-id": "^3.35.3",
+    "@tiptap/extensions": "^3.35.3",
+    "@tiptap/markdown": "^3.35.3",
+    "@tiptap/pm": "^3.35.3",
+    "@tiptap/starter-kit": "^3.35.3",
+    "@tiptap/suggestion": "^3.35.3",
     "@tsconfig/svelte": "^5.0.9",
     "@typescript-eslint/eslint-plugin": "^8.79.0",
     "@typescript-eslint/parser": "^8.79.0",
     "@typescript-eslint/typescript-estree": "^8.79.0",
+    "@vercel/analytics": "^2.0.1",
     "@vitest/browser": "^5.1.2",
     "@vitest/browser-playwright": "^5.1.2",
     "@vitest/coverage-v8": "^5.1.2",
@@ -88,6 +120,7 @@
     "shiki": "^4.8.2",
     "svelte-check": "^4.8.2",
     "svelte-package": "^0.1.0",
+    "svelte-sonner": "^1.2.3",
     "svelte-toolbelt": "^0.13.0",
     "tailwind-merge": "^3.7.3",
     "tailwind-variants": "^4.2.2",
@@ -107,6 +140,10 @@
     "!dist/**/*.test.*",
     "!dist/**/*.spec.*"
   ],
+  "imports": {
+    "#lib": "./src/lib/index.js",
+    "#lib/*": "./src/lib/*"
+  },
   "exports": {
     ".": {
       "types": "./dist/types/index.d.ts",
@@ -322,17 +359,11 @@
       "import": "./dist/src/content/blog/list/types.js",
       "default": "./dist/src/content/blog/list/types.js"
     },
-    "./content/blog/listing": {
-      "types": "./dist/types/content/blog/listing/index.d.ts",
-      "svelte": "./dist/src/content/blog/listing/index.js",
-      "import": "./dist/src/content/blog/listing/index.js",
-      "default": "./dist/src/content/blog/listing/index.js"
-    },
-    "./content/blog/listing/types": {
-      "types": "./dist/types/content/blog/listing/types.d.ts",
-      "svelte": "./dist/src/content/blog/listing/types.js",
-      "import": "./dist/src/content/blog/listing/types.js",
-      "default": "./dist/src/content/blog/listing/types.js"
+    "./content/blog/magazine": {
+      "types": "./dist/types/content/blog/magazine/index.d.ts",
+      "svelte": "./dist/src/content/blog/magazine/index.js",
+      "import": "./dist/src/content/blog/magazine/index.js",
+      "default": "./dist/src/content/blog/magazine/index.js"
     },
     "./content/blog/post": {
       "types": "./dist/types/content/blog/post/index.d.ts",
@@ -688,6 +719,18 @@
       "import": "./dist/src/display/tabs/index.js",
       "default": "./dist/src/display/tabs/index.js"
     },
+    "./display/command-snippet": {
+      "types": "./dist/types/display/command-snippet/index.d.ts",
+      "svelte": "./dist/src/display/command-snippet/index.js",
+      "import": "./dist/src/display/command-snippet/index.js",
+      "default": "./dist/src/display/command-snippet/index.js"
+    },
+    "./display/code-tabs": {
+      "types": "./dist/types/display/code-tabs/index.d.ts",
+      "svelte": "./dist/src/display/code-tabs/index.js",
+      "import": "./dist/src/display/code-tabs/index.js",
+      "default": "./dist/src/display/code-tabs/index.js"
+    },
     "./display/tag": {
       "types": "./dist/types/display/tag/index.d.ts",
       "svelte": "./dist/src/display/tag/index.js",
@@ -1011,6 +1054,138 @@
       "svelte": "./dist/src/interactives/stepper/types.js",
       "import": "./dist/src/interactives/stepper/types.js",
       "default": "./dist/src/interactives/stepper/types.js"
+    },
+    "./interactives/terminal": {
+      "types": "./dist/types/interactives/terminal/index.d.ts",
+      "svelte": "./dist/src/interactives/terminal/index.js",
+      "import": "./dist/src/interactives/terminal/index.js",
+      "default": "./dist/src/interactives/terminal/index.js"
+    },
+    "./interactives/wizard": {
+      "types": "./dist/types/interactives/wizard/index.d.ts",
+      "svelte": "./dist/src/interactives/wizard/index.js",
+      "import": "./dist/src/interactives/wizard/index.js",
+      "default": "./dist/src/interactives/wizard/index.js"
+    },
+    "./interactives/expandable-tabs": {
+      "types": "./dist/types/interactives/expandable-tabs/index.d.ts",
+      "svelte": "./dist/src/interactives/expandable-tabs/index.js",
+      "import": "./dist/src/interactives/expandable-tabs/index.js",
+      "default": "./dist/src/interactives/expandable-tabs/index.js"
+    },
+    "./interactives/stateful-button": {
+      "types": "./dist/types/interactives/stateful-button/index.d.ts",
+      "svelte": "./dist/src/interactives/stateful-button/index.js",
+      "import": "./dist/src/interactives/stateful-button/index.js",
+      "default": "./dist/src/interactives/stateful-button/index.js"
+    },
+    "./interactives/editor": {
+      "types": "./dist/types/interactives/editor/index.d.ts",
+      "svelte": "./dist/src/interactives/editor/index.js",
+      "import": "./dist/src/interactives/editor/index.js",
+      "default": "./dist/src/interactives/editor/index.js"
+    },
+    "./interactives/swatch-picker": {
+      "types": "./dist/types/interactives/swatch-picker/index.d.ts",
+      "svelte": "./dist/src/interactives/swatch-picker/index.js",
+      "import": "./dist/src/interactives/swatch-picker/index.js",
+      "default": "./dist/src/interactives/swatch-picker/index.js"
+    },
+    "./content/comment-thread": {
+      "types": "./dist/types/content/comment-thread/index.d.ts",
+      "svelte": "./dist/src/content/comment-thread/index.js",
+      "import": "./dist/src/content/comment-thread/index.js",
+      "default": "./dist/src/content/comment-thread/index.js"
+    },
+    "./content/content-grid": {
+      "types": "./dist/types/content/content-grid/index.d.ts",
+      "svelte": "./dist/src/content/content-grid/index.js",
+      "import": "./dist/src/content/content-grid/index.js",
+      "default": "./dist/src/content/content-grid/index.js"
+    },
+    "./content/content-section": {
+      "types": "./dist/types/content/content-section/index.d.ts",
+      "svelte": "./dist/src/content/content-section/index.js",
+      "import": "./dist/src/content/content-section/index.js",
+      "default": "./dist/src/content/content-section/index.js"
+    },
+    "./content/content-list-card": {
+      "types": "./dist/types/content/content-list-card/index.d.ts",
+      "svelte": "./dist/src/content/content-list-card/index.js",
+      "import": "./dist/src/content/content-list-card/index.js",
+      "default": "./dist/src/content/content-list-card/index.js"
+    },
+    "./content/content-author-card": {
+      "types": "./dist/types/content/content-author-card/index.d.ts",
+      "svelte": "./dist/src/content/content-author-card/index.js",
+      "import": "./dist/src/content/content-author-card/index.js",
+      "default": "./dist/src/content/content-author-card/index.js"
+    },
+    "./content/content-card": {
+      "types": "./dist/types/content/content-card/index.d.ts",
+      "svelte": "./dist/src/content/content-card/index.js",
+      "import": "./dist/src/content/content-card/index.js",
+      "default": "./dist/src/content/content-card/index.js"
+    },
+    "./content/content-quote": {
+      "types": "./dist/types/content/content-quote/index.d.ts",
+      "svelte": "./dist/src/content/content-quote/index.js",
+      "import": "./dist/src/content/content-quote/index.js",
+      "default": "./dist/src/content/content-quote/index.js"
+    },
+    "./ai/chat": {
+      "types": "./dist/types/ai/chat/index.d.ts",
+      "svelte": "./dist/src/ai/chat/index.js",
+      "import": "./dist/src/ai/chat/index.js",
+      "default": "./dist/src/ai/chat/index.js"
+    },
+    "./ai/arena": {
+      "types": "./dist/types/ai/arena/index.d.ts",
+      "svelte": "./dist/src/ai/arena/index.js",
+      "import": "./dist/src/ai/arena/index.js",
+      "default": "./dist/src/ai/arena/index.js"
+    },
+    "./ai/model-picker": {
+      "types": "./dist/types/ai/model-picker/index.d.ts",
+      "svelte": "./dist/src/ai/model-picker/index.js",
+      "import": "./dist/src/ai/model-picker/index.js",
+      "default": "./dist/src/ai/model-picker/index.js"
+    },
+    "./content/hero-section": {
+      "types": "./dist/types/content/hero-section/index.d.ts",
+      "svelte": "./dist/src/content/hero-section/index.js",
+      "import": "./dist/src/content/hero-section/index.js",
+      "default": "./dist/src/content/hero-section/index.js"
+    },
+    "./content/timeline": {
+      "types": "./dist/types/content/timeline/index.d.ts",
+      "svelte": "./dist/src/content/timeline/index.js",
+      "import": "./dist/src/content/timeline/index.js",
+      "default": "./dist/src/content/timeline/index.js"
+    },
+    "./content/bento": {
+      "types": "./dist/types/content/bento/index.d.ts",
+      "svelte": "./dist/src/content/bento/index.js",
+      "import": "./dist/src/content/bento/index.js",
+      "default": "./dist/src/content/bento/index.js"
+    },
+    "./blocks/context-block": {
+      "types": "./dist/types/blocks/context-block/index.d.ts",
+      "svelte": "./dist/src/blocks/context-block/index.js",
+      "import": "./dist/src/blocks/context-block/index.js",
+      "default": "./dist/src/blocks/context-block/index.js"
+    },
+    "./blocks/app-shell": {
+      "types": "./dist/types/blocks/app-shell/index.d.ts",
+      "svelte": "./dist/src/blocks/app-shell/index.js",
+      "import": "./dist/src/blocks/app-shell/index.js",
+      "default": "./dist/src/blocks/app-shell/index.js"
+    },
+    "./blocks/document-block": {
+      "types": "./dist/types/blocks/document-block/index.d.ts",
+      "svelte": "./dist/src/blocks/document-block/index.js",
+      "import": "./dist/src/blocks/document-block/index.js",
+      "default": "./dist/src/blocks/document-block/index.js"
     },
     "./layout/sidebar": {
       "types": "./dist/types/layout/sidebar/index.d.ts",

@@ -2,6 +2,8 @@
   import { getContext } from "svelte";
   import type { Attachment } from "svelte/attachments";
   import { fade } from "svelte/transition";
+  import { popover } from "../../attachments/popover/popover.svelte";
+  import Portal from "../../display/portal/root.svelte";
   import type { ContentProps, PopoverContext } from "./types";
 
   let {
@@ -32,17 +34,12 @@
     return () => document.removeEventListener("click", onClick, true);
   };
 
-  const positionClasses = {
-    top: "bottom-full mb-2",
-    bottom: "top-full mt-2",
-    left: "right-full mr-2",
-    right: "left-full ml-2"
-  };
-
-  const alignmentClasses = {
-    start: "left-0",
-    center: "left-1/2 -translate-x-1/2",
-    end: "right-0"
+  // Positioning is handled by the popover attachment, which flips and shifts the content to stay
+  // on screen. It is attached once the trigger has rendered its reference node.
+  const positioned: Attachment<HTMLElement> = (node) => {
+    const reference = context.triggerNode;
+    if (!reference) return;
+    return popover(node, { reference, side, align, offset: 8, padding: 8 }).destroy;
   };
 
   const combinedClasses = $derived(
@@ -52,33 +49,31 @@
     "bg-white dark:bg-gray-800",
     "border border-gray-200 dark:border-gray-700",
     "rounded-lg shadow-lg",
-    positionClasses[side],
-    alignmentClasses[align],
     ...(Array.isArray(classNames) ? classNames : [classNames])
   ]
     .join(" ")
     .trim()
   );
 
-  console.log(context);
 </script>
 
 {#if context.state === "open"}
   {#if portal}
-    <!-- <svelte:portal>
-			<div
-				class={combinedClasses}
-				{@attach closeOnOutsideClick}
-				transition:motion
-				role="dialog"
-				aria-modal="true"
-			>
-				{@render children()}
-			</div>
-		</svelte:portal> -->
+    <Portal>
+      <div
+        class={combinedClasses}
+        {@attach positioned}
+        {@attach closeOnOutsideClick}
+        transition:motion
+        role="dialog"
+        aria-modal="true">
+        {@render children()}
+      </div>
+    </Portal>
   {:else}
     <div
       class={combinedClasses}
+      {@attach positioned}
       {@attach closeOnOutsideClick}
       transition:motion
       role="dialog"

@@ -1,1 +1,6 @@
-export { default as Badge } from "./root.svelte";
+export {
+  default as Badge,
+  badgeVariants,
+  type BadgeSize,
+  type BadgeVariant
+} from "./root.svelte";

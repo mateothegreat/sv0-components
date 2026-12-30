@@ -27,11 +27,11 @@
   </div>
   <div class="rounded-md border border-indigo-600 bg-black p-2">
     <p class="text-sm text-slate-400">Props passed to the component via the portal manager:</p>
-    <Badge intent="outline" size="sm" class="text-xs">
+    <Badge variant="outline" size="sm" class="text-xs">
       <pre class="text-slate-500">$props().id:</pre>
       <pre class="text-lime-500">{id}</pre>
     </Badge>
-    <Badge intent="outline" size="sm" class="text-xs">
+    <Badge variant="outline" size="sm" class="text-xs">
       <pre class="text-slate-500">$props().foo:</pre>
       <pre class="text-lime-500">{foo}</pre>
     </Badge>

@@ -7,9 +7,13 @@
   let {
     value = $bindable(""),
     files = $bindable(),
+    /** The native input element. Bind with `bind:ref` to focus or read it. */
+    ref = $bindable(null),
     ...rest
   }: {
     disablePasswordAutofill?: boolean;
+    /** The native input element. */
+    ref?: HTMLInputElement | null;
   } & WithOptionalClass &
     Omit<InputStyles, "type"> &
     Omit<HTMLInputAttributes, "type"> &
@@ -32,11 +36,12 @@
 </script>
 
 {#if built.type === "file"}
-  <input class={style} type="file" bind:value bind:files {...built.rest()} />
+  <input class={style} type="file" bind:this={ref} bind:value bind:files {...built.rest()} />
 {:else}
   <input
     class={style}
     type={built.type}
+    bind:this={ref}
     bind:value
     autocomplete={built.disablePasswordAutofill ? "off" : "on"}
     data-1p-ignore={built.disablePasswordAutofill ? "true" : undefined}

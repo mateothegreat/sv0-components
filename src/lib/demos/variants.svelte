@@ -11,7 +11,7 @@
 
 <div class="space-x-1.5">
   {#each variants as variant}
-    <Badge size="sm" intent="outline" class="font-medium text-sky-500">
+    <Badge size="sm" variant="outline" class="font-medium text-sky-500">
       <span class="text-slate-500">{variant.name}:</span>
       {#if Array.isArray(variant.value)}
         {#each variant.value as value, index}

@@ -31,8 +31,12 @@ function getHighlighter(): HighlighterCore {
   return highlighter;
 }
 
-/** Returns highlighted `<pre><code>` HTML. Output is escaped by Shiki. */
-export function highlight(code: string, lang: CodeLang = "text"): string {
+/**
+ * Returns highlighted `<pre><code>` HTML. Output is escaped by Shiki.
+ * Lines listed in `marked` (1-based) get a `highlighted` class on their `.line` element.
+ */
+export function highlight(code: string, lang: CodeLang = "text", marked: number[] = []): string {
+  const marks = new Set(marked);
   return getHighlighter().codeToHtml(code, {
     lang,
     theme: THEME,
@@ -40,6 +44,9 @@ export function highlight(code: string, lang: CodeLang = "text"): string {
       {
         pre(node: any) {
           delete node.properties.style; // let the surrounding container set the background
+        },
+        line(node: any, line: number) {
+          if (marks.has(line)) this.addClassToHast(node, "highlighted");
         }
       }
     ]
