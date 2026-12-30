@@ -14,6 +14,11 @@ export class ArenaManager {
   prompt = $state("");
   round = $state(0);
   vote = $state<ArenaVote | null>(null);
+  /**
+   * Called with the new handler list after a model is added or removed. `Arena.Root` uses it to keep
+   * its bound `handlers` in step with the manager.
+   */
+  onHandlersChange?: (handlers: ArenaHandler[]) => void;
   /** Models a pane can switch to. */
   models = $state<ModelOption[]>([]);
   /** Builds the runner for a model. Needed for a pane to switch models. */
@@ -40,6 +45,7 @@ export class ArenaManager {
   add(handler: ArenaHandler): void {
     if (this.handlers.some((h) => h.id === handler.id)) return;
     this.handlers = [...this.handlers, handler];
+    this.onHandlersChange?.(this.handlers);
     if (this.round > 0 && this.prompt.trim().length > 0) {
       void handler.start(this.prompt);
     }
@@ -50,6 +56,7 @@ export class ArenaManager {
     const target = this.handlers.find((h) => h.id === id);
     target?.cancel();
     this.handlers = this.handlers.filter((h) => h.id !== id);
+    this.onHandlersChange?.(this.handlers);
     if (this.vote === id) this.vote = null;
   }
 

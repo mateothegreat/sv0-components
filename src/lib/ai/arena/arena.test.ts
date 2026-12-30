@@ -146,6 +146,22 @@ describe("switching a pane's model", () => {
     expect(manager.handlers[0]!.label).toBe("GPT-6.1 Sol");
   });
 
+  it("reports added and removed models so a bound list can follow", () => {
+    const seen: string[][] = [];
+    const manager = new ArenaManager([quick("A", "a"), quick("B", "b"), quick("C", "c")]);
+    manager.onHandlersChange = (list) => seen.push(list.map((h) => h.id));
+    manager.remove("b");
+    manager.add(quick("D", "d"));
+    expect(seen).toEqual([["a", "c"], ["a", "c", "d"]]);
+  });
+
+  it("runs only the remaining models after one is removed", async () => {
+    const manager = new ArenaManager([quick("A", "a"), quick("B", "b"), quick("C", "c")]);
+    manager.remove("b");
+    await manager.runAll("go");
+    expect(manager.handlers.map((h) => h.status)).toEqual(["done", "done"]);
+  });
+
   it("ignores an unknown model id", () => {
     const manager = new ArenaManager([new ArenaHandler({ id: "pane", label: "Claude Sonnet 5.5", run: runnerFor(models[0]!) })]);
     manager.models = models;

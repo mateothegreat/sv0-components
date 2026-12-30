@@ -18,7 +18,7 @@
     {/each}
   </svg>
 {:else if kind === "openai"}
-  <svg viewBox="0 0 24 24" class="size-4 text-neutral-200" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+  <svg viewBox="0 0 24 24" class="size-4 text-foreground/90" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
     {#each [0, 60, 120] as angle (angle)}
       <ellipse cx="12" cy="12" rx="4.5" ry="9" transform={`rotate(${angle} 12 12)`} />
     {/each}

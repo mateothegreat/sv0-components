@@ -24,17 +24,17 @@
 </script>
 
 <form data-slot="arena-prompt" onsubmit={submit} class={cn("flex flex-col gap-3", className)}>
-  <div class="flex items-center gap-2 rounded-xl border border-white/10 bg-black/40 p-2 pl-4">
+  <div class="flex items-center gap-2 rounded-xl border border-border bg-muted/40 p-2 pl-4">
     <input
       type="text"
       bind:value={arena.prompt}
       {placeholder}
       aria-label="Arena prompt"
-      class="min-w-0 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-neutral-500" />
+      class="min-w-0 flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground" />
     <button
       type="submit"
       disabled={!arena.canRun}
-      class="h-9 shrink-0 rounded-md bg-white px-4 text-sm font-medium text-black disabled:opacity-40">
+      class="h-9 shrink-0 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground disabled:opacity-40">
       {arena.running ? "Running…" : "Run"}
     </button>
   </div>
@@ -44,7 +44,7 @@
         <button
           type="button"
           onclick={() => (arena.prompt = preset)}
-          class="rounded-full border border-white/10 px-3 py-1 text-xs text-neutral-400 hover:text-white">{preset}</button>
+          class="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground hover:text-foreground">{preset}</button>
       {/each}
     </div>
   {/if}

@@ -13,14 +13,14 @@
    * own. Children are the arena parts: Prompt, Grid, Votes.
    */
   let {
-    handlers = [],
+    handlers = $bindable([]),
     models = [],
     runnerFor,
     manager: managerProp,
     children,
     class: className
   }: WithChildren & WithOptionalClass & {
-    /** Models to compare. Ignored when `manager` is given. */
+    /** Models to compare (bindable). Adding or removing a model through the arena updates this list. */
     handlers?: ArenaHandler[];
     /** Models a pane can switch to, shown in each pane's model picker. */
     models?: ModelOption[];
@@ -41,6 +41,17 @@
     manager.runnerFor = runnerFor;
   });
 
+  // Removals and additions made through the manager are written back to the bound `handlers`.
+  $effect(() => {
+    if (managerProp) return;
+    manager.onHandlersChange = (list) => {
+      handlers = list;
+    };
+    return () => {
+      manager.onHandlersChange = undefined;
+    };
+  });
+
   // Keep the manager in step with the `handlers` prop: models added here join (and run, if a round
   // has happened), and models removed here are dropped. Skipped when the manager is supplied.
   $effect(() => {
@@ -58,6 +69,6 @@
   });
 </script>
 
-<section data-slot="arena" class={cn("flex w-full flex-col gap-4 rounded-2xl border border-white/10 bg-neutral-950 p-4", className)}>
+<section data-slot="arena" class={cn("flex w-full flex-col gap-4 rounded-2xl border border-border bg-background p-4", className)}>
   {@render children()}
 </section>

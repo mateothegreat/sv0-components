@@ -102,19 +102,19 @@
             type="button"
             data-slot="model-picker-trigger"
             data-state={open ? "open" : "closed"}
-            class={`inline-flex h-8 cursor-pointer items-center gap-2 rounded-lg px-2.5 text-sm font-medium text-white transition-colors hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/30 focus-visible:outline-none ${open ? "bg-white/10" : "bg-transparent"}`}>
+            class={`inline-flex h-8 cursor-pointer items-center gap-2 rounded-lg px-2.5 text-sm font-medium text-foreground transition-colors hover:bg-foreground/10 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none ${open ? "bg-foreground/10" : "bg-transparent"}`}>
             {#if selected}
               <span class="flex size-4 shrink-0 items-center justify-center" aria-hidden="true">
                 {#if icon}{@render icon(selected)}{:else}<ProviderMark provider={selected.provider} />{/if}
               </span>
             {/if}
-            <span class={selected ? "" : "text-neutral-500"}>{selected?.name ?? placeholder}</span>
-            {#if triggerDetail}<span class="text-neutral-500">{triggerDetail}</span>{/if}
-            <svg class={`size-3.5 text-neutral-400 transition-transform duration-150 ${open ? "rotate-180" : ""}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            <span class={selected ? "" : "text-muted-foreground"}>{selected?.name ?? placeholder}</span>
+            {#if triggerDetail}<span class="text-muted-foreground">{triggerDetail}</span>{/if}
+            <svg class={`size-3.5 text-muted-foreground transition-transform duration-150 ${open ? "rotate-180" : ""}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
           </button>
         {/snippet}
       </Popover.Trigger>
-      <Popover.Content side="bottom" align="start" portal={false} class="w-80 max-w-none rounded-2xl border-white/10 bg-neutral-900 p-2 dark:bg-neutral-900">
+      <Popover.Content side="bottom" align="start" portal={false} class="w-80 max-w-none rounded-2xl border-border bg-card p-2 ">
         {#snippet children()}
           <div data-slot="model-picker-list" class="flex flex-col">
             {#if searchable}
@@ -125,7 +125,7 @@
                 onkeydown={onKeydown}
                 placeholder={searchPlaceholder}
                 aria-label={searchPlaceholder}
-                class="mb-1 h-8 rounded-md bg-neutral-800 px-2 text-sm text-white outline-none placeholder:text-neutral-500" />
+                class="mb-1 h-8 rounded-md bg-muted px-2 text-sm text-foreground outline-none placeholder:text-muted-foreground" />
             {/if}
             <ul role="listbox" aria-label={placeholder} class="max-h-80 overflow-y-auto">
               {#each visible as model, i (model.id)}
@@ -139,31 +139,31 @@
                   tabindex="-1"
                   class={cn(
                     "flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2",
-                    model.id === value ? "bg-sky-500/10" : i === active ? "bg-white/5" : ""
+                    model.id === value ? "bg-primary/10" : i === active ? "bg-foreground/5" : ""
                   )}>
                   <span class="flex size-4 shrink-0 items-center justify-center" aria-hidden="true">
                     {#if icon}{@render icon(model)}{:else}<ProviderMark provider={model.provider} />{/if}
                   </span>
                   <span class="min-w-0 flex-1">
-                    <span class={cn("block truncate text-sm leading-5", model.id === value ? "text-sky-400" : "text-white")}>{model.name}</span>
-                    {#if model.description}<span class="block truncate text-xs leading-4 text-neutral-500">{model.description}</span>{/if}
+                    <span class={cn("block truncate text-sm leading-5", model.id === value ? "text-primary" : "text-foreground")}>{model.name}</span>
+                    {#if model.description}<span class="block truncate text-xs leading-4 text-muted-foreground">{model.description}</span>{/if}
                   </span>
                   {#if model.id === value}
-                    <svg class="size-4 shrink-0 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                    <svg class="size-4 shrink-0 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
                   {/if}
                 </li>
               {:else}
-                <li class="px-3 py-4 text-center text-sm text-neutral-500">{emptyText}</li>
+                <li class="px-3 py-4 text-center text-sm text-muted-foreground">{emptyText}</li>
               {/each}
             </ul>
 
             {#if efforts.length > 0}
-              <div class="mt-1 border-t border-white/10 px-2 pt-3 pb-1">
+              <div class="mt-1 border-t border-border px-2 pt-3 pb-1">
                 <div class="mb-2 flex items-center justify-between text-sm">
-                  <span class="text-neutral-400">{effortLabel}</span>
-                  {#if selectedEffort?.hint}<span class="text-sm text-neutral-500">{selectedEffort.hint}</span>{/if}
+                  <span class="text-muted-foreground">{effortLabel}</span>
+                  {#if selectedEffort?.hint}<span class="text-sm text-muted-foreground">{selectedEffort.hint}</span>{/if}
                 </div>
-                <div role="radiogroup" aria-label={effortLabel} class="flex items-center gap-1 rounded-xl bg-white/5 p-1">
+                <div role="radiogroup" aria-label={effortLabel} class="flex items-center gap-1 rounded-xl bg-foreground/5 p-1">
                   {#each efforts as level (level.value)}
                     <button
                       type="button"
@@ -172,7 +172,7 @@
                       onclick={() => pickEffort(level)}
                       class={cn(
                         "h-8 flex-1 rounded-lg text-sm transition-colors",
-                        level.value === selectedEffort?.value ? "bg-sky-500/15 text-sky-300" : "text-neutral-300 hover:text-white"
+                        level.value === selectedEffort?.value ? "bg-primary/15 text-primary" : "text-muted-foreground hover:text-foreground"
                       )}>{level.label}</button>
                   {/each}
                 </div>
