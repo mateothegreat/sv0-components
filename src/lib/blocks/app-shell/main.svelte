@@ -6,6 +6,6 @@
   let { children, class: className }: WithChildren & WithOptionalClass = $props();
 </script>
 
-<main data-slot="app-shell-main" class={cn("min-h-0 min-w-0 overflow-y-auto p-4 sm:p-6", className)}>
+<main data-slot="app-shell-main" class={cn("min-h-0 min-w-0 overflow-y-auto p-2.5 sm:p-3", className)}>
   {@render children()}
 </main>

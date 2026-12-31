@@ -26,10 +26,14 @@
   };
 </script>
 
+<!-- The button is the positioning reference for Popover.Content. -->
 <button
   type="button"
   aria-haspopup="dialog"
   aria-expanded={context.state === "open"}
+  {@attach (node) => {
+    context.triggerNode = node;
+  }}
   onpointerdown={remember}
   onkeydown={(event) => {
     remember();

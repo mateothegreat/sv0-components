@@ -445,4 +445,31 @@ describe("sortable", () => {
     expect(positions).toContain("before");
     expect(positions).toContain("after");
   });
+
+  it("keeps drops inside the horizontal span when axis is vertical", () => {
+    const data1 = { id: "item-1" };
+    const data2 = { id: "item-2" };
+    const drops: DropPosition[] = [];
+    const rect = { top: 100, bottom: 200, height: 100, left: 0, right: 100, width: 100, x: 0, y: 100, toJSON: () => ({}) } as DOMRect;
+    element2.getBoundingClientRect = () => rect;
+
+    cleanup1 = sortable({ data: data1 })(element1);
+    cleanup2 = sortable({
+      data: data2,
+      axis: "vertical",
+      handlers: { drop: (_dragged, position) => drops.push(position) }
+    })(element2);
+
+    element1.dispatchEvent(new DragEvent("dragstart", { bubbles: true }));
+
+    // Inside the item's horizontal span: accepted, and the position follows Y.
+    element2.dispatchEvent(new DragEvent("dragover", { bubbles: true, clientX: 50, clientY: 120, cancelable: true }));
+    element2.dispatchEvent(new DragEvent("drop", { bubbles: true, clientX: 50, clientY: 120 }));
+    expect(drops).toEqual(["before"]);
+
+    // Off to the side: rejected, so no drop is called.
+    element2.dispatchEvent(new DragEvent("dragover", { bubbles: true, clientX: 250, clientY: 180, cancelable: true }));
+    element2.dispatchEvent(new DragEvent("drop", { bubbles: true, clientX: 250, clientY: 180 }));
+    expect(drops).toEqual(["before"]);
+  });
 });

@@ -6,6 +6,6 @@
   let { children, class: className }: WithChildren & WithOptionalClass = $props();
 </script>
 
-<div data-slot="app-shell" class={cn("flex h-full min-h-[40rem] w-full flex-col overflow-hidden rounded-2xl border bg-background", className)}>
+<div data-slot="app-shell" class={cn("flex h-full min-h-[30rem] w-full flex-col overflow-hidden rounded-2xl border bg-background", className)}>
   {@render children()}
 </div>

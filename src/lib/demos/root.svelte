@@ -35,16 +35,15 @@
         {/each}
       </div>
     {/if}
-    <h2>
+    <h2 class="bg-gradient-to-r from-sky-400 via-fuchsia-500 to-amber-400 bg-clip-text text-3xl font-black tracking-tight text-transparent">
       {built.title}
     </h2>
   </div>
   {#if built.description}
-    <p class="text-muted-foreground text-md">{built.description}</p>
+    <p class="mt-1 max-w-2xl text-sm text-muted-foreground">{built.description}</p>
   {/if}
   <div class="
-    mt-2 space-y-6 rounded-lg px-5 py-6 shadow-2xl shadow-slate-900
-    dark:bg-black
+    mt-4 space-y-6 rounded-3xl border border-border bg-card/80 px-5 py-6 shadow-xl backdrop-blur
   ">
     {@render built.children?.()}
   </div>

@@ -35,7 +35,7 @@
   onclick={toggle}
   class={cn(
     "h-9 shrink-0 rounded-md border px-4 text-sm font-medium transition-colors",
-    following ? "border-white/30 bg-white/10 text-white" : "border-white/10 bg-transparent text-neutral-300 hover:text-white",
+    following ? "border-foreground/30 bg-foreground/10 text-foreground" : "border-border bg-transparent text-muted-foreground hover:text-foreground",
     className
   )}>
   {following ? followingLabel : followLabel}

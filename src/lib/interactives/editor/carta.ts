@@ -6,6 +6,8 @@ import { code } from "@cartamd/plugin-code";
 import { component, type MappedComponent } from "@cartamd/plugin-component";
 import { emoji } from "@cartamd/plugin-emoji";
 import { slash } from "@cartamd/plugin-slash";
+import { codeBlockComponent } from "./code-blocks";
+import { mountComponents } from "./mount-components";
 
 /** Options that select which Carta plugins are enabled and how they behave. */
 export type EditorPluginOptions = {
@@ -33,7 +35,10 @@ export const editorPlugins = (options: EditorPluginOptions = {}): Plugin[] => {
   if (options.slashCommands ?? true) plugins.push(slash());
   if (options.anchors ?? true) plugins.push(anchor());
   if (options.upload) plugins.push(attachment({ upload: options.upload }));
-  plugins.push(component(options.components ?? [], () => {}));
+  // Code blocks in the preview use the styled CodeBlock when the Code plugin is on. The component
+  // plugin mounts them after each render through `mountComponents`.
+  const codeBlocks = (options.codeHighlighting ?? true) ? [codeBlockComponent] : [];
+  plugins.push(component([...codeBlocks, ...(options.components ?? [])], mountComponents));
   return plugins;
 };
 

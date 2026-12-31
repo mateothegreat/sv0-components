@@ -22,10 +22,13 @@
   The wrapper only catches clicks and Escape bubbling up from the child, which is the one
   interactive element. Spread the snippet argument onto it for the ARIA state.
 -->
+<!-- inline-flex so the wrapper hugs the trigger; a block-level wrapper would be the positioning reference
+     and center the content on the full row width. -->
 <div
   {@attach (node) => {
     context.triggerNode = node;
   }}
+  class="inline-flex"
   role="presentation"
   onclick={context.toggle}
   onkeydown={(e) => e.key === "Escape" && context.close()}>

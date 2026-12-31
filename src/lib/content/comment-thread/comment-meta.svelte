@@ -4,6 +4,6 @@
 </script>
 
 <div class="flex min-w-0 items-baseline gap-2">
-  <span class="font-semibold text-zinc-900 {size === 'md' ? 'text-base' : 'text-sm'}">{author}</span>
-  {#if time}<span class="text-sm text-zinc-500">{time}</span>{/if}
+  <span class="font-semibold text-foreground {size === 'md' ? 'text-base' : 'text-sm'}">{author}</span>
+  {#if time}<span class="text-sm text-muted-foreground">{time}</span>{/if}
 </div>

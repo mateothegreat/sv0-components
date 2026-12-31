@@ -20,7 +20,7 @@
 
 <div data-slot="content-author-name" class={cn("flex flex-col gap-1", className)}>
   {#if label}
-    <p class="font-mono text-xs tracking-widest text-neutral-500 uppercase">{label}</p>
+    <p class="font-mono text-xs tracking-widest text-muted-foreground uppercase">{label}</p>
   {/if}
-  <p class="text-lg font-semibold text-white">{name}</p>
+  <p class="text-lg font-semibold text-foreground">{name}</p>
 </div>

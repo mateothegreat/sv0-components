@@ -1,8 +1,9 @@
 <script lang="ts">
-  import { clickOutside } from "@sv0/components/attachments/outside-old";
   import { getContext } from "svelte";
-  import { fromAction } from "svelte/attachments";
+  import type { Attachment } from "svelte/attachments";
   import { fade } from "svelte/transition";
+  import { popover } from "../../attachments/popover/popover.svelte";
+  import Portal from "../portal/root.svelte";
   import type { ContentProps, PopoverContext } from "./types";
 
   let {
@@ -16,30 +17,40 @@
 
   const context = getContext<PopoverContext>("popover");
 
-  const positionClasses = {
-    top: "bottom-full mb-2",
-    bottom: "top-full mt-2",
-    left: "right-full mr-2",
-    right: "left-full ml-2"
+  // The trigger toggles on its own; closing here as well would reopen the popover.
+  const closeOnOutsideClick: Attachment<HTMLElement> = (node) => {
+    const onClick = (event: MouseEvent) => {
+      const target = event.target as Node;
+      if (
+        !event.defaultPrevented &&
+        !node.contains(target) &&
+        !context.triggerNode?.contains(target)
+      ) {
+        context.close();
+      }
+    };
+
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
   };
 
-  const alignmentClasses = {
-    start: "left-0",
-    center: "left-1/2 -translate-x-1/2",
-    end: "right-0"
+  // Positioning comes from the popover attachment, which flips and shifts the content to stay on
+  // screen. It runs once the trigger has registered its reference node.
+  const positioned: Attachment<HTMLElement> = (node) => {
+    const reference = context.triggerNode;
+    if (!reference) return;
+    return popover(node, { reference, side, align, offset: 8, padding: 8 }).destroy;
   };
 
   const combinedClasses = $derived(
     [
-    "absolute z-10",
-    "w-screen max-w-xs sm:max-w-sm md:max-w-md lg:max-w-lg",
-    "bg-white dark:bg-gray-800",
-    "border border-gray-200 dark:border-gray-700",
-    "rounded-lg shadow-lg",
-    positionClasses[side],
-    alignmentClasses[align],
-    ...(Array.isArray(classNames) ? classNames : [classNames])
-  ]
+      "absolute z-10",
+      "w-screen max-w-xs sm:max-w-sm md:max-w-md lg:max-w-lg",
+      "bg-popover text-popover-foreground",
+      "border border-border",
+      "rounded-lg shadow-lg",
+      ...(Array.isArray(classNames) ? classNames : [classNames])
+    ]
       .join(" ")
       .trim()
   );
@@ -47,22 +58,23 @@
 
 {#if context.state === "open"}
   {#if portal}
-    <!-- <svelte:portal>
-			<div
-				class={combinedClasses}
-				use:clickOutside={context.close}
-				transition:motion
-				role="dialog"
-				aria-modal="true"
-			>
-				{@render children()}
-			</div>
-		</svelte:portal> -->
+    <Portal>
+      <div
+        class={combinedClasses}
+        {@attach positioned}
+        {@attach closeOnOutsideClick}
+        transition:motion|global
+        role="dialog"
+        aria-modal="true">
+        {@render children()}
+      </div>
+    </Portal>
   {:else}
     <div
       class={combinedClasses}
-      {@attach fromAction(clickOutside, () => context.close)}
-      transition:motion
+      {@attach positioned}
+      {@attach closeOnOutsideClick}
+      transition:motion|global
       role="dialog"
       aria-modal="true">
       {@render children()}

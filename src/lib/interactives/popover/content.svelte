@@ -46,8 +46,8 @@
     [
     "absolute z-10",
     "w-screen max-w-xs sm:max-w-sm md:max-w-md lg:max-w-lg",
-    "bg-white dark:bg-gray-800",
-    "border border-gray-200 dark:border-gray-700",
+    "bg-popover text-popover-foreground",
+    "border border-border",
     "rounded-lg shadow-lg",
     ...(Array.isArray(classNames) ? classNames : [classNames])
   ]
@@ -64,7 +64,7 @@
         class={combinedClasses}
         {@attach positioned}
         {@attach closeOnOutsideClick}
-        transition:motion
+        transition:motion|global
         role="dialog"
         aria-modal="true">
         {@render children()}
@@ -75,7 +75,7 @@
       class={combinedClasses}
       {@attach positioned}
       {@attach closeOnOutsideClick}
-      transition:motion
+      transition:motion|global
       role="dialog"
       aria-modal="true">
       {@render children()}

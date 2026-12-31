@@ -46,5 +46,3 @@ export interface PreventScrollOptions {
     keys?: string[];
   };
 }
-
-export * from ".";

@@ -15,4 +15,4 @@
 <span
   data-slot="content-author-avatar"
   aria-hidden="true"
-  class={cn("grid size-14 shrink-0 place-items-center rounded-full border border-white/10 bg-neutral-800 font-mono text-sm font-medium text-neutral-400", className)}>{initials}</span>
+  class={cn("grid size-14 shrink-0 place-items-center rounded-full border border-border bg-muted font-mono text-sm font-medium text-muted-foreground", className)}>{initials}</span>

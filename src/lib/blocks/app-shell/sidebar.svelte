@@ -6,6 +6,6 @@
   let { children, class: className }: WithChildren & WithOptionalClass = $props();
 </script>
 
-<aside data-slot="app-shell-sidebar" class={cn("hidden min-h-0 flex-col gap-6 overflow-y-auto border-r p-4 @lg:flex", className)}>
+<aside data-slot="app-shell-sidebar" class={cn("hidden min-h-0 flex-col gap-3 overflow-y-auto border-r p-2.5 @lg:flex", className)}>
   {@render children()}
 </aside>

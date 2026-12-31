@@ -18,6 +18,6 @@
 <section
   data-slot="content-card"
   {...rest}
-  class={cn("@container w-full min-w-0 rounded-2xl border border-white/10 bg-neutral-900 p-5 @md:p-8", className)}>
+  class={cn("@container w-full min-w-0 rounded-2xl border border-border bg-card p-5 @md:p-8", className)}>
   {@render children()}
 </section>

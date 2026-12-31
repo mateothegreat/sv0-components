@@ -25,7 +25,7 @@
 
 <article
   data-slot="comment-thread-reply"
-  class={cn("relative ml-[22px] grid grid-cols-[auto_1fr] gap-x-2.5 border-l border-zinc-200 py-3 pl-[30px]", className)}>
+  class={cn("relative ml-[22px] grid grid-cols-[auto_1fr] gap-x-2.5 border-l border-border py-3 pl-[30px]", className)}>
   <div class="row-span-2 row-start-1 col-start-1">
     <CommentAvatar {author} {initials} {avatarColor} size="sm" />
   </div>
@@ -33,7 +33,7 @@
     <CommentMeta {author} {time} size="sm" />
   </div>
   <div class="col-start-2 row-start-2 min-w-0">
-    <div class="text-sm leading-relaxed text-zinc-800">{@render children?.()}</div>
+    <div class="text-sm leading-relaxed text-foreground/90">{@render children?.()}</div>
     <CommentActions {likes} {liked} {onLike} {onReply} />
   </div>
 </article>

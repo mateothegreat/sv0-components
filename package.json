@@ -11,9 +11,9 @@
   },
   "scripts": {
     "check": "svelte-check --tsconfig ./tsconfig.json",
-    "build": "rm -rf dist && svelte-package",
+    "build": "rm -rf dist && svelte-package && node scripts/prune-dist.mjs",
     "dev": "cd demo && npm run dev",
-    "package": "rm -rf dist && svelte-package",
+    "package": "rm -rf dist && svelte-package && node scripts/prune-dist.mjs",
     "icons": "node scripts/generate-icons.mjs",
     "release": "npm run build && npm run package && npm publish --access public --provenance",
     "format": "npx prettier -w .",
@@ -38,6 +38,7 @@
     "@cartamd/plugin-slash": "^4.2.0",
     "@floating-ui/dom": "^1.8.1",
     "@iconify/svelte": "^5.2.5",
+    "@mateothegreat/svelte5-modal-manager": "^0.8.7",
     "@sv0/stylesets": "0.10.0",
     "@sveltejs/kit": "^3.7.0",
     "@tanstack/svelte-table": "^9.3.8",
@@ -46,10 +47,11 @@
     "bits-ui": "^2.24.4",
     "carta-md": "^4.11.6",
     "clsx": "^2.1.1",
+    "gpt-tokenizer": "^4.1.2",
     "isomorphic-dompurify": "^4.11.0",
     "lowlight": "^3.3.0",
     "mermaid": "^13.0.0",
-    "svelte": "^5.63.0",
+    "svelte": "^5.64.0",
     "tailwind-merge": "^3.7.3",
     "tailwind-variants": "^4.2.2",
     "vaul-svelte": "1.0.0-next.7"
@@ -59,7 +61,7 @@
     "@faker-js/faker": "^10.6.0",
     "@floating-ui/dom": "^1.8.1",
     "@fontsource/rock-salt": "^6.0.0",
-    "@iconify-json/lucide": "^1.2.169",
+    "@iconify-json/lucide": "^1.2.170",
     "@iconify/svelte": "^5.2.5",
     "@internationalized/date": "^3.12.4",
     "@sv0/packaging": "^0.0.0",
@@ -108,7 +110,7 @@
     "csstype": "^3.2.4",
     "eslint": "^10.17.0",
     "eslint-plugin-better-tailwindcss": "^4.12.0",
-    "eslint-plugin-jsdoc": "^65.10.4",
+    "eslint-plugin-jsdoc": "^65.12.0",
     "eslint-plugin-markdown": "^5.1.0",
     "eslint-plugin-svelte": "^3.24.1",
     "jsdom": "^31.3.0",
@@ -117,7 +119,7 @@
     "prettier-plugin-svelte": "^4.2.0",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "runed": "^0.38.0",
-    "shiki": "^4.8.2",
+    "shiki": "^4.8.3",
     "svelte-check": "^4.8.2",
     "svelte-package": "^0.1.0",
     "svelte-sonner": "^1.2.3",
@@ -126,7 +128,7 @@
     "tailwind-variants": "^4.2.2",
     "tailwindcss": "^4.3.5",
     "tailwindcss-debug-screens": "^3.0.1",
-    "tsx": "^4.23.16",
+    "tsx": "^4.23.18",
     "tw-animate-css": "^1.5.0",
     "typescript-eslint": "^8.79.0",
     "vaul-svelte": "1.0.0-next.7",
@@ -731,6 +733,18 @@
       "import": "./dist/src/display/code-tabs/index.js",
       "default": "./dist/src/display/code-tabs/index.js"
     },
+    "./display/code-block": {
+      "types": "./dist/types/display/code-block/index.d.ts",
+      "svelte": "./dist/src/display/code-block/index.js",
+      "import": "./dist/src/display/code-block/index.js",
+      "default": "./dist/src/display/code-block/index.js"
+    },
+    "./display/props-table": {
+      "types": "./dist/types/display/props-table/index.d.ts",
+      "svelte": "./dist/src/display/props-table/index.js",
+      "import": "./dist/src/display/props-table/index.js",
+      "default": "./dist/src/display/props-table/index.js"
+    },
     "./display/tag": {
       "types": "./dist/types/display/tag/index.d.ts",
       "svelte": "./dist/src/display/tag/index.js",
@@ -1163,6 +1177,12 @@
       "import": "./dist/src/content/timeline/index.js",
       "default": "./dist/src/content/timeline/index.js"
     },
+    "./content/activity-feed": {
+      "types": "./dist/types/content/activity-feed/index.d.ts",
+      "svelte": "./dist/src/content/activity-feed/index.js",
+      "import": "./dist/src/content/activity-feed/index.js",
+      "default": "./dist/src/content/activity-feed/index.js"
+    },
     "./content/bento": {
       "types": "./dist/types/content/bento/index.d.ts",
       "svelte": "./dist/src/content/bento/index.js",
@@ -1504,6 +1524,72 @@
       "svelte": "./dist/src/utils/validation/score.js",
       "import": "./dist/src/utils/validation/score.js",
       "default": "./dist/src/utils/validation/score.js"
+    },
+    "./apps/todo": {
+      "types": "./dist/types/apps/todo/index.d.ts",
+      "svelte": "./dist/src/apps/todo/index.js",
+      "import": "./dist/src/apps/todo/index.js",
+      "default": "./dist/src/apps/todo/index.js"
+    },
+    "./apps/todo/todo-board": {
+      "types": "./dist/types/apps/todo/todo-board/index.d.ts",
+      "svelte": "./dist/src/apps/todo/todo-board/index.js",
+      "import": "./dist/src/apps/todo/todo-board/index.js",
+      "default": "./dist/src/apps/todo/todo-board/index.js"
+    },
+    "./apps/todo/todo-summary": {
+      "types": "./dist/types/apps/todo/todo-summary/index.d.ts",
+      "svelte": "./dist/src/apps/todo/todo-summary/index.js",
+      "import": "./dist/src/apps/todo/todo-summary/index.js",
+      "default": "./dist/src/apps/todo/todo-summary/index.js"
+    },
+    "./apps/todo/task-column": {
+      "types": "./dist/types/apps/todo/task-column/index.d.ts",
+      "svelte": "./dist/src/apps/todo/task-column/index.js",
+      "import": "./dist/src/apps/todo/task-column/index.js",
+      "default": "./dist/src/apps/todo/task-column/index.js"
+    },
+    "./apps/todo/task-item": {
+      "types": "./dist/types/apps/todo/task-item/index.d.ts",
+      "svelte": "./dist/src/apps/todo/task-item/index.js",
+      "import": "./dist/src/apps/todo/task-item/index.js",
+      "default": "./dist/src/apps/todo/task-item/index.js"
+    },
+    "./apps/todo/add-task": {
+      "types": "./dist/types/apps/todo/add-task/index.d.ts",
+      "svelte": "./dist/src/apps/todo/add-task/index.js",
+      "import": "./dist/src/apps/todo/add-task/index.js",
+      "default": "./dist/src/apps/todo/add-task/index.js"
+    },
+    "./apps/todo/priority-select": {
+      "types": "./dist/types/apps/todo/priority-select/index.d.ts",
+      "svelte": "./dist/src/apps/todo/priority-select/index.js",
+      "import": "./dist/src/apps/todo/priority-select/index.js",
+      "default": "./dist/src/apps/todo/priority-select/index.js"
+    },
+    "./apps/todo/priority-badge": {
+      "types": "./dist/types/apps/todo/priority-badge/index.d.ts",
+      "svelte": "./dist/src/apps/todo/priority-badge/index.js",
+      "import": "./dist/src/apps/todo/priority-badge/index.js",
+      "default": "./dist/src/apps/todo/priority-badge/index.js"
+    },
+    "./apps/todo/view-toggle": {
+      "types": "./dist/types/apps/todo/view-toggle/index.d.ts",
+      "svelte": "./dist/src/apps/todo/view-toggle/index.js",
+      "import": "./dist/src/apps/todo/view-toggle/index.js",
+      "default": "./dist/src/apps/todo/view-toggle/index.js"
+    },
+    "./utils/todo": {
+      "types": "./dist/types/utils/todo/index.d.ts",
+      "svelte": "./dist/src/utils/todo/index.js",
+      "import": "./dist/src/utils/todo/index.js",
+      "default": "./dist/src/utils/todo/index.js"
+    },
+    "./app/sidebar": {
+      "types": "./dist/types/app/sidebar/index.d.ts",
+      "svelte": "./dist/src/app/sidebar/index.js",
+      "import": "./dist/src/app/sidebar/index.js",
+      "default": "./dist/src/app/sidebar/index.js"
     }
   }
 }

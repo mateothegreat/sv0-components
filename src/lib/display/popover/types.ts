@@ -8,6 +8,8 @@ export type PopoverContext = {
 	open: () => void;
 	toggle: () => void;
 	close: () => void;
+	/** Trigger button. Content positions against it and ignores clicks on it. */
+	triggerNode?: HTMLElement;
 };
 
 export type PopoverInstance = {

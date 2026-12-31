@@ -6,6 +6,6 @@
   let { children, class: className }: WithChildren & WithOptionalClass = $props();
 </script>
 
-<h3 data-slot="content-list-card-title" class={cn("mb-6 font-mono text-xs tracking-widest text-neutral-500 uppercase", className)}>
+<h3 data-slot="content-list-card-title" class={cn("mb-6 font-mono text-xs tracking-widest text-muted-foreground uppercase", className)}>
   {@render children()}
 </h3>

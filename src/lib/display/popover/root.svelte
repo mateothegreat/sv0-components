@@ -30,15 +30,14 @@
     },
     open: openPopover,
     close: closePopover,
-    toggle: togglePopover
+    toggle: togglePopover,
+    triggerNode: undefined
   });
 
+  // Follow the controlled `open` prop. Only state is set here: callbacks fire for user actions, not
+  // for the initial mount or for changes the parent made itself.
   $effect(() => {
-    if (open) {
-      openPopover();
-    } else {
-      closePopover();
-    }
+    popoverState = open ? "open" : "closed";
   });
 </script>
 

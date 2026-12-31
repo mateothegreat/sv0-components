@@ -12,12 +12,12 @@
 <div class="space-x-1.5">
   {#each variants as variant}
     <Badge size="sm" variant="outline" class="font-medium text-sky-500">
-      <span class="text-slate-500">{variant.name}:</span>
+      <span class="text-muted-foreground">{variant.name}:</span>
       {#if Array.isArray(variant.value)}
         {#each variant.value as value, index}
           <span class="text-sky-500">{value}</span>
           {#if index !== variant.value.length - 1}
-            <span class="text-slate-600"> | </span>
+            <span class="text-muted-foreground"> | </span>
           {/if}
         {/each}
       {:else}

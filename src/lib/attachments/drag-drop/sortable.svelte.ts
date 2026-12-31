@@ -2,6 +2,15 @@ import { dragDropState } from "./state.svelte";
 
 export type DropPosition = "before" | "after";
 
+/**
+ * Which directions a sortable can move in.
+ * - `both`: any direction (default).
+ * - `vertical`: up and down only. Drops are rejected when the pointer leaves the item's horizontal
+ *   span, so an item cannot be moved sideways. Position is read from the Y coordinate.
+ * - `horizontal`: left and right only, the mirror of `vertical`.
+ */
+export type SortableAxis = "both" | "vertical" | "horizontal";
+
 export type SortableHandlers<T = unknown> = {
   /**
    * Called when drag starts on this element.
@@ -53,6 +62,12 @@ export type SortableOptions<T = unknown> = {
    * @default true
    */
   droppable?: boolean;
+
+  /**
+   * Restricts reordering to one direction. Use `"vertical"` for lists.
+   * @default "both"
+   */
+  axis?: SortableAxis;
 };
 
 export type SortableState = {
@@ -68,7 +83,7 @@ export type SortableState = {
 export function sortable<T = unknown>(options: SortableOptions<T>): (element: Element) => () => void {
   return (element: Element) => {
     const el = element as HTMLElement;
-    const { data, handlers, draggable = true, droppable = true } = options;
+    const { data, handlers, draggable = true, droppable = true, axis = "both" } = options;
 
     const state = $state<SortableState>({
       dragging: false,
@@ -91,8 +106,31 @@ export function sortable<T = unknown>(options: SortableOptions<T>): (element: El
      */
     const getDropPosition = (e: DragEvent): DropPosition => {
       const rect = el.getBoundingClientRect();
+      if (axis === "horizontal") {
+        const midpoint = rect.left + rect.width / 2;
+        return e.clientX < midpoint ? "before" : "after";
+      }
       const midpoint = rect.top + rect.height / 2;
       return e.clientY < midpoint ? "before" : "after";
+    };
+
+    /**
+     * Whether the pointer is inside the lane this axis allows. A vertical sortable only accepts the
+     * pointer within its own horizontal span, so the item cannot be dropped to the side.
+     */
+    const inLane = (e: DragEvent): boolean => {
+      if (axis === "both") return true;
+      const rect = el.getBoundingClientRect();
+      if (axis === "vertical") return e.clientX >= rect.left && e.clientX <= rect.right;
+      return e.clientY >= rect.top && e.clientY <= rect.bottom;
+    };
+
+    /** Clears the hover state without accepting a drop. */
+    const clearOver = (): void => {
+      if (!state.over && !state.position) return;
+      state.over = false;
+      state.position = null;
+      updateDataAttrs();
     };
 
     // Define handlers outside of if blocks so they're accessible in cleanup
@@ -110,13 +148,14 @@ export function sortable<T = unknown>(options: SortableOptions<T>): (element: El
     };
 
     const handleDragEnter = (e: DragEvent): void => {
-      e.preventDefault();
       const draggedData = dragDropState.getData<T>();
 
-      // Don't allow dropping on itself
-      if (draggedData === data) {
+      // Don't allow dropping on itself, or outside the allowed axis
+      if (draggedData === data || !inLane(e)) {
+        clearOver();
         return;
       }
+      e.preventDefault();
 
       state.over = true;
       state.position = getDropPosition(e);
@@ -124,13 +163,15 @@ export function sortable<T = unknown>(options: SortableOptions<T>): (element: El
     };
 
     const handleDragOver = (e: DragEvent): void => {
-      e.preventDefault();
       const draggedData = dragDropState.getData<T>();
 
-      // Don't allow dropping on itself
-      if (draggedData === data) {
+      // Don't allow dropping on itself, or outside the allowed axis. Not calling preventDefault
+      // tells the browser this is not a drop target.
+      if (draggedData === data || !inLane(e)) {
+        clearOver();
         return;
       }
+      e.preventDefault();
 
       const position = getDropPosition(e);
       if (state.position !== position) {
@@ -159,6 +200,11 @@ export function sortable<T = unknown>(options: SortableOptions<T>): (element: El
     const handleDrop = (e: DragEvent): void => {
       e.preventDefault();
       const draggedData = dragDropState.getData<T>();
+
+      if (!inLane(e)) {
+        clearOver();
+        return;
+      }
 
       // Don't allow dropping on itself
       if (draggedData === data) {

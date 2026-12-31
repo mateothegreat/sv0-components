@@ -33,7 +33,7 @@
     <CommentMeta {author} {time} size="md" />
   </div>
   <div class="col-start-2 row-start-2 min-w-0">
-    <div class="text-base leading-relaxed text-zinc-900">{@render children?.()}</div>
+    <div class="text-base leading-relaxed text-foreground">{@render children?.()}</div>
     <CommentActions {likes} {liked} {onLike} {onReply} />
   </div>
 </article>

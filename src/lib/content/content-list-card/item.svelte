@@ -18,7 +18,7 @@
 <li data-slot="content-list-card-item" class={cn("flex items-center gap-5", className)}>
   <span
     data-slot="content-list-card-number"
-    class="grid size-8 shrink-0 place-items-center rounded-full bg-black font-mono text-xs text-neutral-400"
+    class="grid size-8 shrink-0 place-items-center rounded-full bg-muted font-mono text-xs text-muted-foreground"
     aria-hidden="true">{index}</span>
-  <span class="text-base leading-7 text-neutral-100 sm:text-lg">{@render children()}</span>
+  <span class="text-base leading-7 text-foreground sm:text-lg">{@render children()}</span>
 </li>

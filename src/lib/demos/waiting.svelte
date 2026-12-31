@@ -16,7 +16,7 @@
 <p
   class="
     flex size-full items-center justify-center gap-1 rounded-md border
-    border-zinc-900 py-2.5 text-sm text-indigo-500
+    border-border py-2.5 text-sm text-primary
   ">
   {#if built.icon}
     <built.icon />

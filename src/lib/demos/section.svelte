@@ -17,17 +17,12 @@
   const { ...rest }: Props = $props();
   const built = $derived(
     usePropsBuilder(rest).withClassMerge(
-      "rounded-lg border border-slate-700 p-2.5 dark:bg-black"
+      "rounded-2xl border border-border bg-card p-4 shadow-sm"
     )
   );
 </script>
 
-<div
-  class="
-    space-y-2 rounded-lg border-2 border-indigo-900 p-4 shadow-md
-    shadow-indigo-900/50
-    dark:bg-zinc-900/55
-  ">
+<div class={built.class}>
   <div class="mb-1 flex items-center justify-between">
     <div class="flex-1">
       {#if typeof built.title === "function"}
@@ -43,9 +38,9 @@
     {/if}
   </div>
   {#if built.description}
-    <p class="text-muted-foreground max-w-[600px]">{built.description}</p>
+    <p class="mb-3 max-w-150 text-sm text-muted-foreground">{built.description}</p>
   {/if}
-  <div class={built.class}>
+  <div class="rounded-xl border border-border bg-background/60 p-4">
     {@render built.children?.()}
   </div>
 </div>

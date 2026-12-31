@@ -6,4 +6,4 @@
   let { children, class: className }: WithChildren & WithOptionalClass = $props();
 </script>
 
-<div data-slot="content-card-body" class={cn("text-sm leading-7 text-neutral-400 @md:text-base", className)}>{@render children()}</div>
+<div data-slot="content-card-body" class={cn("text-sm leading-7 text-muted-foreground @md:text-base", className)}>{@render children()}</div>

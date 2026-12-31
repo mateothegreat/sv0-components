@@ -5,7 +5,7 @@
   let {
     author,
     initials,
-    avatarColor = "#f4f4f5",
+    avatarColor = "var(--muted)",
     size = "md"
   }: Pick<CommentProps, "author" | "initials" | "avatarColor"> & { size?: "md" | "sm" } = $props();
 
@@ -13,6 +13,6 @@
 </script>
 
 <span
-  class="grid shrink-0 place-items-center rounded-full font-semibold text-zinc-700 {size === 'md' ? 'size-10 text-sm' : 'size-8 text-xs'}"
+  class="grid shrink-0 place-items-center rounded-full font-semibold text-foreground/80 {size === 'md' ? 'size-10 text-sm' : 'size-8 text-xs'}"
   style:background-color={avatarColor}
   aria-hidden="true">{shown}</span>

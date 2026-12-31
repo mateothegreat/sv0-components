@@ -6,6 +6,6 @@
   let { children, class: className }: WithChildren & WithOptionalClass = $props();
 </script>
 
-<section data-slot="comment-thread" class={cn("w-full divide-y divide-zinc-200", className)} aria-label="Comments">
+<section data-slot="comment-thread" class={cn("w-full divide-y divide-border", className)} aria-label="Comments">
   {@render children?.()}
 </section>

@@ -8,11 +8,11 @@
   }: { likes?: number; liked?: boolean; onLike?: () => void; onReply?: () => void } = $props();
 </script>
 
-<div class="mt-2 flex items-center gap-4 text-sm text-zinc-500">
+<div class="mt-2 flex items-center gap-4 text-sm text-muted-foreground">
   {#if onLike || likes !== undefined}
     <button
       type="button"
-      class="flex items-center gap-1.5 rounded-md px-1 py-0.5 transition-colors hover:text-zinc-900 {liked ? 'text-red-500 hover:text-red-600' : ''}"
+      class="flex items-center gap-1.5 rounded-md px-1 py-0.5 transition-colors hover:text-foreground {liked ? 'text-destructive hover:text-destructive' : ''}"
       aria-pressed={liked}
       aria-label={liked ? "Unlike" : "Like"}
       disabled={!onLike}
@@ -28,7 +28,7 @@
   {#if onReply}
     <button
       type="button"
-      class="flex items-center gap-1.5 rounded-md px-1 py-0.5 transition-colors hover:text-zinc-900"
+      class="flex items-center gap-1.5 rounded-md px-1 py-0.5 transition-colors hover:text-foreground"
       onclick={() => onReply?.()}>
       <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5" /><path d="M4 20v-7a4 4 0 0 1 4-4h12" /></svg>
       <span>Reply</span>

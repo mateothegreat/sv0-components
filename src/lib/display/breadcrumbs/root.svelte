@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { Checkbox } from "@sv0/components/forms/checkbox";
   import type { WithElementRef } from "@sv0/components/utils/shadcn";
   import type { HTMLAttributes } from "svelte/elements";
   let {
@@ -18,5 +17,3 @@
   {...restProps}>
   {@render children?.()}
 </nav>
-
-<Checkbox />
