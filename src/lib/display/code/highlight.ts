@@ -1,4 +1,8 @@
-import { createHighlighterCoreSync, type HighlighterCore } from "shiki/core";
+import {
+  createHighlighterCoreSync,
+  type HighlighterCore,
+  type ShikiTransformer
+} from "shiki/core";
 import { createJavaScriptRegexEngine } from "shiki/engine/javascript";
 import bash from "shiki/langs/bash.mjs";
 import html from "shiki/langs/html.mjs";
@@ -27,6 +31,23 @@ const LANGS = [
 export type CodeLang = (typeof LANGS)[number] | "text";
 
 let highlighter: HighlighterCore | undefined;
+
+/**
+ * Shared Shiki transformers: drop the inline background so the container
+ * decides it, and tag marked lines with a `highlighted` class.
+ */
+function transformers(marks: Set<number>): ShikiTransformer[] {
+  return [
+    {
+      pre(node) {
+        delete node.properties.style;
+      },
+      line(node, line) {
+        if (marks.has(line)) this.addClassToHast(node, "highlighted");
+      }
+    }
+  ];
+}
 
 function getHighlighter(): HighlighterCore {
   highlighter ??= createHighlighterCoreSync({
@@ -60,16 +81,7 @@ export function highlight(
   return getHighlighter().codeToHtml(code, {
     lang,
     theme: THEME,
-    transformers: [
-      {
-        pre(node: any) {
-          delete node.properties.style; // let the surrounding container set the background
-        },
-        line(node: any, line: number) {
-          if (marks.has(line)) this.addClassToHast(node, "highlighted");
-        }
-      }
-    ]
+    transformers: transformers(marks)
   });
 }
 
@@ -89,15 +101,6 @@ export function highlightThemed(
     lang,
     themes: { light: "github-light", dark: "github-dark" },
     defaultColor: false,
-    transformers: [
-      {
-        pre(node: any) {
-          delete node.properties.style; // the surrounding container sets the background
-        },
-        line(node: any, line: number) {
-          if (marks.has(line)) this.addClassToHast(node, "highlighted");
-        }
-      }
-    ]
+    transformers: transformers(marks)
   });
 }

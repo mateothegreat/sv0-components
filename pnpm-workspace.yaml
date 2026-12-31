@@ -1,3 +1,7 @@
 minimumReleaseAgeExclude:
   - eslint-plugin-jsdoc@65.12.0
   - svelte@5.64.0
+allowBuilds:
+  esbuild: true
+  edgedriver: false
+  geckodriver: false
